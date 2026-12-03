@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XAUUSD Advanced Signal Tool • 1-5m</title>
+  <title>Multi-Asset Signal Tool • XAUUSD + US500</title>
   <style>
     :root {
       --bg: #0b0e11;
@@ -18,6 +18,7 @@
       --accent: #1e90ff;
       --purple: #a78bfa;
       --orange: #f59e0b;
+      --cyan: #22d3ee;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -38,13 +39,13 @@
 
     header {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
 
     header h1 {
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       font-weight: 700;
       color: var(--gold);
       letter-spacing: -0.5px;
@@ -52,7 +53,7 @@
 
     header p {
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       margin-top: 4px;
     }
 
@@ -62,8 +63,8 @@
       color: #f0c14b;
       padding: 10px 14px;
       border-radius: 8px;
-      font-size: 0.78rem;
-      margin-bottom: 18px;
+      font-size: 0.76rem;
+      margin-bottom: 16px;
       text-align: center;
     }
 
@@ -71,29 +72,22 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
-      margin-bottom: 16px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     @media (max-width: 800px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: 15px;
     }
 
     .card h2 {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -105,29 +99,29 @@
       display: flex;
       align-items: baseline;
       gap: 12px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .price-value {
-      font-size: 2rem;
+      font-size: 1.9rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
     .price-change {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
     }
 
     .price-change.up { color: var(--green); }
     .price-change.down { color: var(--red); }
 
-    .meta { font-size: 0.78rem; color: var(--muted); }
+    .meta { font-size: 0.76rem; color: var(--muted); }
 
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 9px;
       align-items: end;
     }
 
@@ -138,7 +132,7 @@
     }
 
     label {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.3px;
@@ -150,8 +144,8 @@
       color: var(--text);
       padding: 7px 10px;
       border-radius: 7px;
-      font-size: 0.9rem;
-      min-width: 95px;
+      font-size: 0.88rem;
+      min-width: 100px;
     }
 
     select:focus, input:focus {
@@ -163,10 +157,10 @@
       background: var(--accent);
       color: white;
       border: none;
-      padding: 9px 16px;
+      padding: 8px 15px;
       border-radius: 7px;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: background 0.2s, transform 0.1s;
     }
@@ -180,23 +174,58 @@
     button.secondary:hover { background: #30363d; }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    /* Indicator pills */
+    .symbol-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .symbol-tab {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0d1117;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .symbol-tab.active {
+      background: #1a2332;
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .symbol-tab.active.gold {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .symbol-tab.active.index {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
     .indicators {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
+      gap: 7px;
+      margin-top: 9px;
     }
 
     .pill {
       background: #0d1117;
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 4px 10px;
-      font-size: 0.72rem;
+      padding: 3px 9px;
+      font-size: 0.7rem;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .pill .val { font-weight: 600; }
@@ -204,14 +233,13 @@
     .pill.bear .val { color: var(--red); }
     .pill.neutral .val { color: var(--muted); }
 
-    /* Signal box */
     .signal-box {
-      margin-top: 12px;
-      padding: 18px;
+      margin-top: 10px;
+      padding: 16px;
       border-radius: 12px;
       border: 2px solid var(--border);
       background: #0d1117;
-      min-height: 160px;
+      min-height: 150px;
     }
 
     .signal-box.buy {
@@ -225,10 +253,10 @@
     }
 
     .signal-type {
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       font-weight: 800;
       letter-spacing: 1px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .signal-type.buy { color: var(--green); }
@@ -236,16 +264,16 @@
     .signal-type.neutral { color: var(--muted); }
 
     .confluence {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-bottom: 12px;
+      margin-bottom: 11px;
       line-height: 1.4;
     }
 
     .levels {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 9px;
     }
 
     @media (max-width: 500px) {
@@ -254,20 +282,20 @@
 
     .level {
       background: #161b22;
-      padding: 11px;
+      padding: 10px;
       border-radius: 8px;
       text-align: center;
     }
 
     .level-label {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       color: var(--muted);
       text-transform: uppercase;
       margin-bottom: 3px;
     }
 
     .level-value {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
@@ -277,23 +305,22 @@
     .level.tp .level-value { color: var(--green); }
 
     .rr {
-      margin-top: 10px;
-      font-size: 0.85rem;
+      margin-top: 9px;
+      font-size: 0.82rem;
       color: var(--muted);
       text-align: center;
     }
 
-    /* Levels panel */
     .sr-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      font-size: 0.85rem;
+      gap: 9px;
+      font-size: 0.82rem;
     }
 
     .sr-item {
       background: #0d1117;
-      padding: 8px 10px;
+      padding: 7px 10px;
       border-radius: 7px;
       display: flex;
       justify-content: space-between;
@@ -310,8 +337,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 14px;
-      font-size: 0.78rem;
+      margin-top: 12px;
+      font-size: 0.76rem;
       color: var(--muted);
       flex-wrap: wrap;
       gap: 8px;
@@ -320,11 +347,11 @@
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       padding: 3px 9px;
       border-radius: 20px;
       background: #21262d;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
     }
 
     .dot {
@@ -340,15 +367,15 @@
     }
 
     .history {
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
     .history-list {
-      max-height: 200px;
+      max-height: 190px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .history-item {
@@ -356,9 +383,9 @@
       justify-content: space-between;
       align-items: center;
       background: #161b22;
-      padding: 9px 12px;
+      padding: 8px 11px;
       border-radius: 7px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       border-left: 3px solid var(--border);
     }
 
@@ -366,9 +393,9 @@
     .history-item.sell { border-left-color: var(--red); }
 
     .footer {
-      margin-top: 24px;
+      margin-top: 22px;
       text-align: center;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--muted);
     }
 
@@ -376,19 +403,19 @@
 
     .toast {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
+      bottom: 20px;
+      right: 20px;
       background: #1f2937;
       color: white;
       padding: 11px 16px;
       border-radius: 10px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       z-index: 1000;
       opacity: 0;
       transform: translateY(20px);
       transition: all 0.3s ease;
-      max-width: 320px;
+      max-width: 340px;
     }
 
     .toast.show {
@@ -406,18 +433,24 @@
 <body>
   <div class="container">
     <header>
-      <h1>XAUUSD Advanced Signal Tool</h1>
-      <p>1–5m • EMA + Bollinger + Order Blocks + S/R + Volatility-adjusted SL • 1:2 R:R</p>
+      <h1>Multi-Asset Signal Tool</h1>
+      <p>XAUUSD + US500 • 1–5m • EMA + Bollinger + Order Blocks + S/R + Volatility-adjusted SL • 1:2 R:R</p>
     </header>
 
     <div class="disclaimer">
-      ⚠ Educational demo only. Not financial advice. Short-term gold trading carries high risk of loss. True options Gamma Exposure is approximated.
+      ⚠ Educational demo only. Not financial advice. Short-term trading of gold and indices carries high risk of loss. True options Gamma Exposure is approximated via momentum proxy.
+    </div>
+
+    <!-- Symbol Tabs -->
+    <div class="symbol-tabs">
+      <div class="symbol-tab active gold" data-symbol="XAUUSD" id="tabXAU">🥇 XAUUSD (Gold)</div>
+      <div class="symbol-tab" data-symbol="US500" id="tabUS500">📈 US500 (S&P 500)</div>
     </div>
 
     <!-- Price + Controls -->
     <div class="grid-2">
       <div class="card">
-        <h2>Live Price</h2>
+        <h2>Live Price — <span id="symbolLabel">XAUUSD</span></h2>
         <div class="price-display">
           <div class="price-value" id="priceValue">—</div>
           <div class="price-change" id="priceChange">—</div>
@@ -438,8 +471,8 @@
           </div>
 
           <div class="form-group">
-            <label>Base SL ($)</label>
-            <input type="number" id="baseSL" value="5.0" min="1" step="0.5" title="Used when volatility is normal. High vol reduces it." />
+            <label id="slLabel">Base SL ($)</label>
+            <input type="number" id="baseSL" value="5.0" min="0.5" step="0.5" title="Adjusted by volatility. High vol → tighter SL." />
           </div>
 
           <div class="form-group">
@@ -461,7 +494,7 @@
     </div>
 
     <!-- Key Levels -->
-    <div class="card" style="margin-bottom:16px;">
+    <div class="card" style="margin-bottom:14px;">
       <h2>Key Levels (approx)</h2>
       <div class="sr-grid" id="srGrid">
         <div class="sr-item res"><span class="label">Resistance</span><span class="val" id="resLevel">—</span></div>
@@ -473,7 +506,7 @@
 
     <!-- Signal -->
     <div class="card">
-      <h2>Current Signal</h2>
+      <h2>Current Signal — <span id="signalSymbol">XAUUSD</span></h2>
       <div class="signal-box neutral" id="signalBox">
         <div class="signal-type neutral" id="signalType">NO SIGNAL</div>
         <div class="confluence" id="confluenceText">Click “Analyze Now” or wait for auto-refresh</div>
@@ -501,8 +534,8 @@
         </div>
         <div id="lastUpdate">Last update: —</div>
         <div>
-          <label style="font-size:0.72rem; margin-right:5px;">Auto</label>
-          <select id="autoRefresh" style="padding:3px 7px; font-size:0.78rem;">
+          <label style="font-size:0.7rem; margin-right:5px;">Auto</label>
+          <select id="autoRefresh" style="padding:3px 7px; font-size:0.76rem;">
             <option value="0">Off</option>
             <option value="30">30s</option>
             <option value="60" selected>60s</option>
@@ -516,13 +549,13 @@
     <div class="history card">
       <h2>Signal History (this session)</h2>
       <div class="history-list" id="historyList">
-        <div style="color:var(--muted); font-size:0.82rem; padding:8px;">No signals yet</div>
+        <div style="color:var(--muted); font-size:0.8rem; padding:8px;">No signals yet</div>
       </div>
     </div>
 
     <div class="footer">
       Data by <a href="https://biquote.io" target="_blank" rel="noopener">biquote.io</a> • 
-      Multi-confluence: EMA crossover • Bollinger Bands • Order Blocks • S/R • ATR Volatility • Std Dev • 
+      Same multi-confluence engine for both assets: EMA crossover • Bollinger Bands • Order Blocks • S/R • ATR Volatility • Std Dev • γ-proxy • 
       Sound + Browser notifications
     </div>
   </div>
@@ -532,6 +565,13 @@
   <script>
     // ===================== STATE =====================
     const API_BASE = 'https://biquote.io/api';
+
+    const SYMBOL_DEFAULTS = {
+      XAUUSD: { baseSL: 5.0, label: 'Base SL ($)', decimals: 2, name: 'XAUUSD (Gold)' },
+      US500:  { baseSL: 8.0, label: 'Base SL (pts)', decimals: 2, name: 'US500 (S&P 500)' }
+    };
+
+    let currentSymbol = 'XAUUSD';
     let lastSignalKey = null;
     let autoTimer = null;
     let notifyEnabled = false;
@@ -565,13 +605,11 @@
     }
 
     function playBuySound() {
-      // ascending two-tone
       playTone(660, 0.12, 'sine', 0.22);
       setTimeout(() => playTone(880, 0.18, 'sine', 0.22), 130);
     }
 
     function playSellSound() {
-      // descending two-tone
       playTone(520, 0.12, 'triangle', 0.22);
       setTimeout(() => playTone(380, 0.2, 'triangle', 0.22), 130);
     }
@@ -586,8 +624,8 @@
       setTimeout(() => t.classList.remove('show'), duration);
     }
 
-    function formatPrice(p) {
-      return Number(p).toFixed(2);
+    function formatPrice(p, decimals = 2) {
+      return Number(p).toFixed(decimals);
     }
 
     function nowStr() {
@@ -621,8 +659,8 @@
       try {
         new Notification(title, {
           body,
-          icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🥇</text></svg>',
-          tag: 'xauusd-signal'
+          icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">📊</text></svg>',
+          tag: 'multi-signal'
         });
       } catch (e) {}
     }
@@ -661,7 +699,7 @@
         upper: mid + mult * sd,
         mid,
         lower: mid - mult * sd,
-        width: (2 * mult * sd) / mid * 100 // % width
+        width: (2 * mult * sd) / mid * 100
       };
     }
 
@@ -677,7 +715,6 @@
         trs.push(tr);
       }
       if (trs.length < period) return null;
-      // Simple average of last period TRs
       const recent = trs.slice(-period);
       return recent.reduce((a, b) => a + b, 0) / period;
     }
@@ -702,7 +739,6 @@
       return 100 - (100 / (1 + avgGain / avgLoss));
     }
 
-    // Simple swing high / low detection
     function findSwingPoints(highs, lows, closes, lookback = 5) {
       const swings = { highs: [], lows: [] };
       for (let i = lookback; i < highs.length - lookback; i++) {
@@ -717,41 +753,26 @@
       return swings;
     }
 
-    // Approximate Order Block: last strong impulse candle
     function findOrderBlock(opens, highs, lows, closes) {
       const n = closes.length;
       if (n < 10) return null;
 
-      // Look for strong bullish or bearish candles in recent history
       for (let i = n - 3; i >= Math.max(0, n - 25); i--) {
         const body = Math.abs(closes[i] - opens[i]);
         const range = highs[i] - lows[i];
         if (range === 0) continue;
         const bodyPct = body / range;
 
-        // Strong bullish candle (potential bullish OB)
-        if (closes[i] > opens[i] && bodyPct > 0.65 && body > (highs[i] - lows[i]) * 0.5) {
-          // Check if price later came back near this zone
+        if (closes[i] > opens[i] && bodyPct > 0.65) {
           const laterLow = Math.min(...lows.slice(i + 1));
           if (laterLow <= highs[i] && laterLow >= lows[i] * 0.998) {
-            return {
-              type: 'bullish',
-              high: highs[i],
-              low: lows[i],
-              mid: (highs[i] + lows[i]) / 2
-            };
+            return { type: 'bullish', high: highs[i], low: lows[i], mid: (highs[i] + lows[i]) / 2 };
           }
         }
-        // Strong bearish candle (potential bearish OB)
         if (closes[i] < opens[i] && bodyPct > 0.65) {
           const laterHigh = Math.max(...highs.slice(i + 1));
           if (laterHigh >= lows[i] && laterHigh <= highs[i] * 1.002) {
-            return {
-              type: 'bearish',
-              high: highs[i],
-              low: lows[i],
-              mid: (highs[i] + lows[i]) / 2
-            };
+            return { type: 'bearish', high: highs[i], low: lows[i], mid: (highs[i] + lows[i]) / 2 };
           }
         }
       }
@@ -760,10 +781,9 @@
 
     // ===================== SIGNAL ENGINE =====================
     function generateSignal(bars, currentPrice, baseSL) {
-      // bars newest-first → reverse to oldest-first
       const sorted = [...bars].filter(b => !b.isOpen).reverse();
       if (sorted.length < 35) {
-        return { type: 'neutral', reason: 'Not enough candle data (need ~35+ bars)', score: 0 };
+        return { type: 'neutral', reason: 'Not enough candle data (need \~35+ bars)', score: 0 };
       }
 
       const opens  = sorted.map(b => b.open);
@@ -771,7 +791,6 @@
       const lows   = sorted.map(b => b.low);
       const closes = sorted.map(b => b.close);
 
-      // --- Indicators ---
       const ema9  = calcEMA(closes, 9);
       const ema21 = calcEMA(closes, 21);
       const bb    = calcBollinger(closes, 20, 2);
@@ -785,14 +804,12 @@
         return { type: 'neutral', reason: 'Indicators warming up…', score: 0 };
       }
 
-      // Recent swing levels
       const recentHighs = swings.highs.slice(-3).map(s => s.price);
       const recentLows  = swings.lows.slice(-3).map(s => s.price);
       const resistance = recentHighs.length ? Math.max(...recentHighs) : Math.max(...highs.slice(-15));
       const support    = recentLows.length  ? Math.min(...recentLows)  : Math.min(...lows.slice(-15));
 
       // Volatility regime
-      // ATR relative to average recent ATR
       const atrHistory = [];
       for (let i = 20; i < closes.length; i++) {
         const a = calcATR(highs.slice(0, i+1), lows.slice(0, i+1), closes.slice(0, i+1), 14);
@@ -805,20 +822,20 @@
 
       if (volRatio > 1.35) {
         volRegime = 'high';
-        slMultiplier = 0.65;          // tighter SL when volatility is high
+        slMultiplier = 0.65;
       } else if (volRatio < 0.75) {
         volRegime = 'low';
-        slMultiplier = 1.25;          // can afford slightly wider SL
+        slMultiplier = 1.25;
       }
 
-      const dynamicSL = Math.max(1.5, baseSL * slMultiplier);
+      const dynamicSL = Math.max(1.0, baseSL * slMultiplier);
 
-      // --- Confluence scoring ---
+      // Confluence scoring
       let buyScore = 0;
       let sellScore = 0;
       const reasons = [];
 
-      // 1. EMA Crossover / position
+      // 1. EMA
       if (ema9 > ema21) {
         buyScore += 1.5;
         reasons.push('EMA9 > EMA21 (bullish structure)');
@@ -827,7 +844,6 @@
         reasons.push('EMA9 < EMA21 (bearish structure)');
       }
 
-      // Cross detection (very recent)
       const prevEma9 = calcEMA(closes.slice(0, -1), 9);
       const prevEma21 = calcEMA(closes.slice(0, -1), 21);
       if (prevEma9 && prevEma21) {
@@ -841,7 +857,7 @@
         }
       }
 
-      // 2. Bollinger Bands
+      // 2. Bollinger
       if (currentPrice <= bb.lower * 1.001) {
         buyScore += 1.8;
         reasons.push('Price at/near lower Bollinger Band');
@@ -850,9 +866,8 @@
         reasons.push('Price at/near upper Bollinger Band');
       }
 
-      // BB squeeze / expansion
       if (bb.width < 0.35) {
-        reasons.push('BB squeeze (low width) – possible expansion coming');
+        reasons.push('BB squeeze – possible expansion coming');
       }
 
       // 3. RSI
@@ -868,7 +883,7 @@
         sellScore += 0.4;
       }
 
-      // 4. Support / Resistance proximity
+      // 4. S/R
       const distToRes = Math.abs(currentPrice - resistance);
       const distToSup = Math.abs(currentPrice - support);
       if (distToSup < atr * 0.6) {
@@ -884,31 +899,26 @@
       if (ob) {
         if (ob.type === 'bullish' && currentPrice >= ob.low && currentPrice <= ob.high * 1.002) {
           buyScore += 1.6;
-          reasons.push(`Inside bullish Order Block (${formatPrice(ob.low)}–${formatPrice(ob.high)})`);
+          reasons.push(`Inside bullish Order Block (\( {formatPrice(ob.low)}– \){formatPrice(ob.high)})`);
         }
         if (ob.type === 'bearish' && currentPrice <= ob.high && currentPrice >= ob.low * 0.998) {
           sellScore += 1.6;
-          reasons.push(`Inside bearish Order Block (${formatPrice(ob.low)}–${formatPrice(ob.high)})`);
+          reasons.push(`Inside bearish Order Block (\( {formatPrice(ob.low)}– \){formatPrice(ob.high)})`);
         }
       }
 
-      // 6. Momentum / "Gamma-like" proxy
-      // Strong directional move = positive gamma-like (trend continuation)
-      // Mean-reversion zones = negative gamma-like
+      // 6. Gamma-like proxy
       const recentMove = closes[closes.length-1] - closes[closes.length-6];
-      const gammaProxy = recentMove / atr; // normalized
+      const gammaProxy = recentMove / atr;
       if (gammaProxy > 1.2) {
         buyScore += 0.8;
-        reasons.push('Positive momentum (gamma-like +)');
+        reasons.push('Positive momentum (γ-proxy +)');
       } else if (gammaProxy < -1.2) {
         sellScore += 0.8;
-        reasons.push('Negative momentum (gamma-like −)');
+        reasons.push('Negative momentum (γ-proxy −)');
       }
 
-      // 7. Standard deviation context
-      // Already used inside Bollinger; we also surface it
-
-      // Decide
+      // Decision
       let type = 'neutral';
       let score = 0;
       if (buyScore >= 3.5 && buyScore > sellScore + 0.8) {
@@ -923,7 +933,6 @@
         ? reasons.slice(0, 5).join(' • ')
         : 'No strong confluence';
 
-      // Levels
       let entry = currentPrice;
       let sl, tp;
       if (type === 'buy') {
@@ -935,18 +944,11 @@
       }
 
       return {
-        type,
-        score,
-        reason: reasonText,
-        entry, sl, tp,
-        dynamicSL,
-        volRegime,
-        volRatio,
-        ema9, ema21,
-        bb, atr, rsi, std,
-        resistance, support,
-        ob,
-        gammaProxy
+        type, score, reason: reasonText,
+        entry, sl, tp, dynamicSL,
+        volRegime, volRatio,
+        ema9, ema21, bb, atr, rsi, std,
+        resistance, support, ob, gammaProxy
       };
     }
 
@@ -960,39 +962,33 @@
 
       const pills = [];
 
-      // EMA
       if (sig.ema9 && sig.ema21) {
         const bull = sig.ema9 > sig.ema21;
-        pills.push(`<div class="pill ${bull ? 'bull' : 'bear'}">EMA <span class="val">${bull ? '9>21' : '9<21'}</span></div>`);
+        pills.push(`<div class="pill \( {bull ? 'bull' : 'bear'}">EMA <span class="val"> \){bull ? '9>21' : '9<21'}</span></div>`);
       }
 
-      // RSI
       if (sig.rsi !== undefined) {
         let cls = 'neutral';
         if (sig.rsi < 30) cls = 'bull';
         else if (sig.rsi > 70) cls = 'bear';
-        pills.push(`<div class="pill ${cls}">RSI <span class="val">${sig.rsi.toFixed(1)}</span></div>`);
+        pills.push(`<div class="pill \( {cls}">RSI <span class="val"> \){sig.rsi.toFixed(1)}</span></div>`);
       }
 
-      // ATR / Vol
       if (sig.atr !== undefined) {
         const volCls = sig.volRegime === 'high' ? 'vol-high' : (sig.volRegime === 'low' ? 'vol-low' : 'vol-normal');
         pills.push(`<div class="pill"><span class="${volCls}">Vol ${sig.volRegime.toUpperCase()}</span> ATR ${sig.atr.toFixed(2)}</div>`);
       }
 
-      // Std Dev
       if (sig.std !== undefined) {
         pills.push(`<div class="pill">StdDev <span class="val">${sig.std.toFixed(2)}</span></div>`);
       }
 
-      // Gamma proxy
       if (sig.gammaProxy !== undefined) {
         const g = sig.gammaProxy;
         const cls = g > 0.8 ? 'bull' : (g < -0.8 ? 'bear' : 'neutral');
-        pills.push(`<div class="pill ${cls}">γ-proxy <span class="val">${g > 0 ? '+' : ''}${g.toFixed(2)}</span></div>`);
+        pills.push(`<div class="pill \( {cls}">γ-proxy <span class="val"> \){g > 0 ? '+' : ''}${g.toFixed(2)}</span></div>`);
       }
 
-      // BB width
       if (sig.bb) {
         pills.push(`<div class="pill">BB width <span class="val">${sig.bb.width.toFixed(2)}%</span></div>`);
       }
@@ -1008,17 +1004,18 @@
         $('bbLevels').textContent = '—';
         return;
       }
-      $('resLevel').textContent = formatPrice(sig.resistance);
-      $('supLevel').textContent = formatPrice(sig.support);
+      const dec = SYMBOL_DEFAULTS[currentSymbol].decimals;
+      $('resLevel').textContent = formatPrice(sig.resistance, dec);
+      $('supLevel').textContent = formatPrice(sig.support, dec);
 
       if (sig.ob) {
-        $('obLevel').textContent = `${sig.ob.type === 'bullish' ? 'Bull' : 'Bear'} ${formatPrice(sig.ob.low)}–${formatPrice(sig.ob.high)}`;
+        \( ('obLevel').textContent = ` \){sig.ob.type === 'bullish' ? 'Bull' : 'Bear'} \( {formatPrice(sig.ob.low, dec)}– \){formatPrice(sig.ob.high, dec)}`;
       } else {
         $('obLevel').textContent = 'None nearby';
       }
 
       if (sig.bb) {
-        $('bbLevels').textContent = `${formatPrice(sig.bb.upper)} / ${formatPrice(sig.bb.lower)}`;
+        \( ('bbLevels').textContent = ` \){formatPrice(sig.bb.upper, dec)} / ${formatPrice(sig.bb.lower, dec)}`;
       }
     }
 
@@ -1027,6 +1024,7 @@
       const typeEl = $('signalType');
       const confEl = $('confluenceText');
       const levels = $('levels');
+      const dec = SYMBOL_DEFAULTS[currentSymbol].decimals;
 
       box.className = 'signal-box ' + sig.type;
       typeEl.className = 'signal-type ' + sig.type;
@@ -1043,15 +1041,16 @@
 
       if (sig.type !== 'neutral') {
         levels.style.display = 'grid';
-        $('entryPrice').textContent = formatPrice(sig.entry);
-        $('slPrice').textContent = formatPrice(sig.sl);
-        $('tpPrice').textContent = formatPrice(sig.tp);
+        $('entryPrice').textContent = formatPrice(sig.entry, dec);
+        $('slPrice').textContent = formatPrice(sig.sl, dec);
+        $('tpPrice').textContent = formatPrice(sig.tp, dec);
 
+        const unit = currentSymbol === 'XAUUSD' ? '$' : 'pts';
         const volNote = sig.volRegime === 'high'
-          ? ` • High volatility → tighter SL ($${sig.dynamicSL.toFixed(1)})`
-          : (sig.volRegime === 'low' ? ` • Low volatility → wider SL ($${sig.dynamicSL.toFixed(1)})` : '');
+          ? ` • High vol → tighter SL (\( {sig.dynamicSL.toFixed(1)} \){unit})`
+          : (sig.volRegime === 'low' ? ` • Low vol → wider SL (\( {sig.dynamicSL.toFixed(1)} \){unit})` : '');
 
-        $('rrInfo').textContent = `Risk $${sig.dynamicSL.toFixed(1)} → Reward $${(sig.dynamicSL * 2).toFixed(1)} (1:2)${volNote}`;
+        $('rrInfo').textContent = `Risk \( {sig.dynamicSL.toFixed(1)} \){unit} → Reward \( {(sig.dynamicSL * 2).toFixed(1)} \){unit} (1:2)${volNote}`;
       } else {
         levels.style.display = 'none';
         $('rrInfo').textContent = '';
@@ -1066,33 +1065,60 @@
       const list = $('historyList');
       if (list.children.length === 1 && list.children[0].style.color) list.innerHTML = '';
 
+      const dec = SYMBOL_DEFAULTS[currentSymbol].decimals;
       const item = document.createElement('div');
       item.className = 'history-item ' + sig.type;
       item.innerHTML = `
         <div>
           <strong style="color:${sig.type === 'buy' ? 'var(--green)' : 'var(--red)'}">
-            ${sig.type.toUpperCase()}
+            ${currentSymbol} ${sig.type.toUpperCase()}
           </strong>
-          @ ${formatPrice(sig.entry)}
-          <span style="color:var(--muted); margin-left:6px; font-size:0.78rem;">
-            SL ${formatPrice(sig.sl)} • TP ${formatPrice(sig.tp)} • score ${sig.score.toFixed(1)}
+          @ ${formatPrice(sig.entry, dec)}
+          <span style="color:var(--muted); margin-left:6px; font-size:0.76rem;">
+            SL ${formatPrice(sig.sl, dec)} • TP ${formatPrice(sig.tp, dec)} • ${sig.score.toFixed(1)}
           </span>
         </div>
-        <div style="color:var(--muted); font-size:0.78rem;">${nowStr()}</div>
+        <div style="color:var(--muted); font-size:0.76rem;">${nowStr()}</div>
       `;
       list.prepend(item);
-      while (list.children.length > 12) list.removeChild(list.lastChild);
+      while (list.children.length > 14) list.removeChild(list.lastChild);
+    }
+
+    // ===================== SYMBOL SWITCH =====================
+    function switchSymbol(symbol) {
+      currentSymbol = symbol;
+      lastSignalKey = null;
+
+      document.querySelectorAll('.symbol-tab').forEach(tab => {
+        tab.classList.remove('active', 'gold', 'index');
+        if (tab.dataset.symbol === symbol) {
+          tab.classList.add('active');
+          if (symbol === 'XAUUSD') tab.classList.add('gold');
+          else tab.classList.add('index');
+        }
+      });
+
+      const conf = SYMBOL_DEFAULTS[symbol];
+      $('symbolLabel').textContent = symbol;
+      $('signalSymbol').textContent = symbol;
+      $('slLabel').textContent = conf.label;
+      $('baseSL').value = conf.baseSL;
+
+      const h1 = document.querySelector('header h1');
+      h1.style.color = symbol === 'XAUUSD' ? 'var(--gold)' : 'var(--cyan)';
+
+      analyze();
     }
 
     // ===================== DATA =====================
-    async function fetchQuote() {
-      const res = await fetch(`${API_BASE}/XAUUSD`);
+    async function fetchQuote(symbol) {
+      const res = await fetch(`\( {API_BASE}/ \){symbol}`);
       if (!res.ok) throw new Error('Quote failed');
       return res.json();
     }
 
-    async function fetchOHLC(interval) {
-      const res = await fetch(`${API_BASE}/XAUUSD/ohlc?interval=${interval}&limit=100`);
+    async function fetchOHLC(symbol, interval) {
+      const res = await fetch(`\( {API_BASE}/ \){symbol}/ohlc?interval=${interval}&limit=100`);
       if (!res.ok) throw new Error('OHLC failed');
       const data = await res.json();
       return data.bars || [];
@@ -1102,6 +1128,8 @@
       const btn = $('btnAnalyze');
       const status = $('statusText');
       const dot = $('liveDot');
+      const symbol = currentSymbol;
+      const conf = SYMBOL_DEFAULTS[symbol];
 
       btn.disabled = true;
       status.textContent = 'Fetching…';
@@ -1109,40 +1137,38 @@
 
       try {
         const tf = $('timeframe').value;
-        const baseSL = parseFloat($('baseSL').value) || 5.0;
+        const baseSL = parseFloat($('baseSL').value) || conf.baseSL;
 
         const [quote, bars] = await Promise.all([
-          fetchQuote(),
-          fetchOHLC(tf)
+          fetchQuote(symbol),
+          fetchOHLC(symbol, tf)
         ]);
 
         const price = quote.mid || quote.bid || quote.ask;
         const change = quote.dayDiffPercent || 0;
 
-        $('priceValue').textContent = formatPrice(price);
+        $('priceValue').textContent = formatPrice(price, conf.decimals);
         const changeEl = $('priceChange');
         changeEl.textContent = (change >= 0 ? '+' : '') + change.toFixed(2) + '%';
         changeEl.className = 'price-change ' + (change >= 0 ? 'up' : 'down');
-        $('priceMeta').textContent = `Bid ${formatPrice(quote.bid)} • Ask ${formatPrice(quote.ask)} • ${quote.marketState || '—'}`;
+        $('priceMeta').textContent = `Bid ${formatPrice(quote.bid, conf.decimals)} • Ask ${formatPrice(quote.ask, conf.decimals)} • ${quote.marketState || '—'}`;
 
         const signal = generateSignal(bars, price, baseSL);
         updateSignalUI(signal);
 
-        const signalKey = signal.type + '_' + formatPrice(signal.entry || 0) + '_' + Math.round(signal.score || 0);
+        const signalKey = symbol + '_' + signal.type + '_' + formatPrice(signal.entry || 0, conf.decimals) + '_' + Math.round(signal.score || 0);
         if (signal.type !== 'neutral' && signalKey !== lastSignalKey) {
           lastSignalKey = signalKey;
           addToHistory(signal);
 
-          // Sound
           if (signal.type === 'buy') playBuySound();
           else playSellSound();
 
-          // Notification
           sendNotification(
-            `XAUUSD ${signal.type.toUpperCase()} • score ${signal.score.toFixed(1)}`,
-            `Entry ${formatPrice(signal.entry)} | SL ${formatPrice(signal.sl)} | TP ${formatPrice(signal.tp)}`
+            `${symbol} ${signal.type.toUpperCase()} • score ${signal.score.toFixed(1)}`,
+            `Entry ${formatPrice(signal.entry, conf.decimals)} | SL ${formatPrice(signal.sl, conf.decimals)} | TP ${formatPrice(signal.tp, conf.decimals)}`
           );
-          showToast(`${signal.type.toUpperCase()} signal (score ${signal.score.toFixed(1)})`);
+          showToast(`${symbol} ${signal.type.toUpperCase()} (score ${signal.score.toFixed(1)})`);
         }
 
         status.textContent = 'Live';
@@ -1152,7 +1178,7 @@
         console.error(err);
         status.textContent = 'Error';
         dot.classList.remove('live');
-        showToast('Failed to fetch data');
+        showToast('Failed to fetch data for ' + symbol);
         $('priceMeta').textContent = 'Error loading price';
       } finally {
         btn.disabled = false;
@@ -1168,8 +1194,12 @@
     }
 
     // ===================== INIT =====================
+    document.querySelectorAll('.symbol-tab').forEach(tab => {
+      tab.addEventListener('click', () => switchSymbol(tab.dataset.symbol));
+    });
+
     $('btnAnalyze').addEventListener('click', () => {
-      ensureAudio(); // unlock audio on user gesture
+      ensureAudio();
       analyze();
     });
     $('btnNotify').addEventListener('click', requestNotificationPermission);
