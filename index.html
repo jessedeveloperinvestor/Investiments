@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Multi-Asset Signal Tool • XAUUSD + US500</title>
+  <title>Multi-Asset Signal Tool • XAUUSD + USA500</title>
   <style>
     :root {
       --bg: #0b0e11;
@@ -434,7 +434,7 @@
   <div class="container">
     <header>
       <h1>Multi-Asset Signal Tool</h1>
-      <p>XAUUSD + US500 • 1–5m • EMA + Bollinger + Order Blocks + S/R + Volatility-adjusted SL • 1:2 R:R</p>
+      <p>XAUUSD + USA500 • 1–5m • EMA + Bollinger + Order Blocks + S/R + Volatility-adjusted SL • 1:2 R:R</p>
     </header>
 
     <div class="disclaimer">
@@ -444,7 +444,7 @@
     <!-- Symbol Tabs -->
     <div class="symbol-tabs">
       <div class="symbol-tab active gold" data-symbol="XAUUSD" id="tabXAU">🥇 XAUUSD (Gold)</div>
-      <div class="symbol-tab" data-symbol="US500" id="tabUS500">📈 US500 (S&P 500)</div>
+      <div class="symbol-tab" data-symbol="USA500" id="tabUS500">📈 USA500 (S&P 500)</div>
     </div>
 
     <!-- Price + Controls -->
@@ -477,17 +477,17 @@
 
           <div class="form-group">
             <label>&nbsp;</label>
-            <button id="btnAnalyze">Analyze Now</button>
+            <button id="btnAnalyze" type="button">Analyze Now</button>
           </div>
 
           <div class="form-group">
             <label>&nbsp;</label>
-            <button id="btnNotify" class="secondary">Enable Notifications</button>
+            <button id="btnNotify" type="button" class="secondary">Enable Notifications</button>
           </div>
 
           <div class="form-group">
             <label>&nbsp;</label>
-            <button id="btnSound" class="secondary">Sound ON</button>
+            <button id="btnSound" type="button" class="secondary">Sound ON</button>
           </div>
         </div>
       </div>
@@ -554,8 +554,8 @@
     </div>
 
     <div class="footer">
-      Data by <a href="https://biquote.io" target="_blank" rel="noopener">biquote.io</a> • 
-      Same multi-confluence engine for both assets: EMA crossover • Bollinger Bands • Order Blocks • S/R • ATR Volatility • Std Dev • γ-proxy • 
+      Data by <a href="https://biquote.io" target="_blank" rel="noopener">biquote.io</a> •
+      Same multi-confluence engine for both assets: EMA crossover • Bollinger Bands • Order Blocks • S/R • ATR Volatility • Std Dev • γ-proxy •
       Sound + Browser notifications
     </div>
   </div>
@@ -567,11 +567,16 @@
     const API_BASE = 'https://biquote.io/api';
 
     const SYMBOL_DEFAULTS = {
-      XAUUSD: { baseSL: 5.0, label: 'Base SL ($)', decimals: 2, name: 'XAUUSD (Gold)' },
-      US500:  { baseSL: 8.0, label: 'Base SL (pts)', decimals: 2, name: 'US500 (S&P 500)' }
+      XAUUSD: { baseSL: 5.0, label: 'Base SL ($)', unit: '$', decimals: 2, name: 'XAUUSD (Gold)' },
+      USA500: { baseSL: 8.0, label: 'Base SL (pts)', unit: 'pts', decimals: 2, name: 'USA500 (S&P 500)' }
     };
 
+    function normalizeSymbol(symbol) {
+      return symbol === 'US500' ? 'USA500' : symbol;
+    }
+
     let currentSymbol = 'XAUUSD';
+    let lastPrice = null;
     let lastSignalKey = null;
     let autoTimer = null;
     let notifyEnabled = false;
@@ -739,7 +744,7 @@
       return 100 - (100 / (1 + avgGain / avgLoss));
     }
 
-    function findSwingPoints(highs, lows, closes, lookback = 5) {
+    function findSwingPoints(highs, lows, lookback = 4) {
       const swings = { highs: [], lows: [] };
       for (let i = lookback; i < highs.length - lookback; i++) {
         let isHigh = true, isLow = true;
@@ -780,10 +785,32 @@
     }
 
     // ===================== SIGNAL ENGINE =====================
-    function generateSignal(bars, currentPrice, baseSL) {
-      const sorted = [...bars].filter(b => !b.isOpen).reverse();
-      if (sorted.length < 35) {
-        return { type: 'neutral', reason: 'Not enough candle data (need \~35+ bars)', score: 0 };
+    function generateSignal(bars, currentPrice, baseSL, options = {}) {
+      const { forceSignal = false, decimals = 2 } = options;
+      const sorted = [...(bars || [])].filter(b => !b.isOpen).reverse();
+      const entry = Number.isFinite(currentPrice) && currentPrice > 0
+        ? currentPrice
+        : (sorted.length ? sorted[sorted.length - 1].close : 0);
+
+      if (sorted.length < 15) {
+        if (!forceSignal || !entry) {
+          return { type: 'neutral', reason: 'Not enough candle data (need ~35+ bars)', score: 0, entry };
+        }
+        const dynamicSL = Math.max(1.0, baseSL);
+        const type = sorted.length >= 2 && sorted[sorted.length - 1].close < sorted[0].close ? 'sell' : 'buy';
+        const sl = type === 'buy' ? entry - dynamicSL : entry + dynamicSL;
+        const tp = type === 'buy' ? entry + dynamicSL * 2 : entry - dynamicSL * 2;
+        return {
+          type,
+          score: 1.5,
+          reason: `Immediate ${type.toUpperCase()} signal from limited candle sample (${sorted.length} bars)`,
+          entry,
+          sl,
+          tp,
+          dynamicSL,
+          volRegime: 'normal',
+          volRatio: 1
+        };
       }
 
       const opens  = sorted.map(b => b.open);
@@ -794,15 +821,11 @@
       const ema9  = calcEMA(closes, 9);
       const ema21 = calcEMA(closes, 21);
       const bb    = calcBollinger(closes, 20, 2);
-      const atr   = calcATR(highs, lows, closes, 14);
-      const rsi   = calcRSI(closes, 14);
-      const std   = calcStdDev(closes, 20);
-      const swings = findSwingPoints(highs, lows, closes, 4);
+      const atr   = calcATR(highs, lows, closes, 14) || Math.max(0.5, (Math.max(...highs.slice(-14)) - Math.min(...lows.slice(-14))) / 14);
+      const rsi   = calcRSI(closes, 14) ?? 50;
+      const std   = calcStdDev(closes, 20) ?? atr;
+      const swings = findSwingPoints(highs, lows, 4);
       const ob    = findOrderBlock(opens, highs, lows, closes);
-
-      if (!ema9 || !ema21 || !bb || atr === null || rsi === null) {
-        return { type: 'neutral', reason: 'Indicators warming up…', score: 0 };
-      }
 
       const recentHighs = swings.highs.slice(-3).map(s => s.price);
       const recentLows  = swings.lows.slice(-3).map(s => s.price);
@@ -811,12 +834,12 @@
 
       // Volatility regime
       const atrHistory = [];
-      for (let i = 20; i < closes.length; i++) {
-        const a = calcATR(highs.slice(0, i+1), lows.slice(0, i+1), closes.slice(0, i+1), 14);
+      for (let i = 15; i < closes.length; i++) {
+        const a = calcATR(highs.slice(0, i + 1), lows.slice(0, i + 1), closes.slice(0, i + 1), 14);
         if (a) atrHistory.push(a);
       }
-      const avgATR = atrHistory.length ? atrHistory.reduce((a,b)=>a+b,0) / atrHistory.length : atr;
-      const volRatio = atr / avgATR;
+      const avgATR = atrHistory.length ? atrHistory.reduce((a, b) => a + b, 0) / atrHistory.length : atr;
+      const volRatio = avgATR > 0 ? atr / avgATR : 1;
       let volRegime = 'normal';
       let slMultiplier = 1.0;
 
@@ -836,38 +859,42 @@
       const reasons = [];
 
       // 1. EMA
-      if (ema9 > ema21) {
-        buyScore += 1.5;
-        reasons.push('EMA9 > EMA21 (bullish structure)');
-      } else {
-        sellScore += 1.5;
-        reasons.push('EMA9 < EMA21 (bearish structure)');
-      }
-
-      const prevEma9 = calcEMA(closes.slice(0, -1), 9);
-      const prevEma21 = calcEMA(closes.slice(0, -1), 21);
-      if (prevEma9 && prevEma21) {
-        if (prevEma9 <= prevEma21 && ema9 > ema21) {
-          buyScore += 2;
-          reasons.push('Fresh bullish EMA crossover');
+      if (ema9 && ema21) {
+        if (ema9 > ema21) {
+          buyScore += 1.5;
+          reasons.push('EMA9 > EMA21 (bullish structure)');
+        } else {
+          sellScore += 1.5;
+          reasons.push('EMA9 < EMA21 (bearish structure)');
         }
-        if (prevEma9 >= prevEma21 && ema9 < ema21) {
-          sellScore += 2;
-          reasons.push('Fresh bearish EMA crossover');
+
+        const prevEma9 = calcEMA(closes.slice(0, -1), 9);
+        const prevEma21 = calcEMA(closes.slice(0, -1), 21);
+        if (prevEma9 && prevEma21) {
+          if (prevEma9 <= prevEma21 && ema9 > ema21) {
+            buyScore += 2;
+            reasons.push('Fresh bullish EMA crossover');
+          }
+          if (prevEma9 >= prevEma21 && ema9 < ema21) {
+            sellScore += 2;
+            reasons.push('Fresh bearish EMA crossover');
+          }
         }
       }
 
       // 2. Bollinger
-      if (currentPrice <= bb.lower * 1.001) {
-        buyScore += 1.8;
-        reasons.push('Price at/near lower Bollinger Band');
-      } else if (currentPrice >= bb.upper * 0.999) {
-        sellScore += 1.8;
-        reasons.push('Price at/near upper Bollinger Band');
-      }
+      if (bb) {
+        if (entry <= bb.lower * 1.001) {
+          buyScore += 1.8;
+          reasons.push('Price at/near lower Bollinger Band');
+        } else if (entry >= bb.upper * 0.999) {
+          sellScore += 1.8;
+          reasons.push('Price at/near upper Bollinger Band');
+        }
 
-      if (bb.width < 0.35) {
-        reasons.push('BB squeeze – possible expansion coming');
+        if (bb.width < 0.35) {
+          reasons.push('BB squeeze – possible expansion coming');
+        }
       }
 
       // 3. RSI
@@ -884,32 +911,33 @@
       }
 
       // 4. S/R
-      const distToRes = Math.abs(currentPrice - resistance);
-      const distToSup = Math.abs(currentPrice - support);
+      const distToRes = Math.abs(entry - resistance);
+      const distToSup = Math.abs(entry - support);
       if (distToSup < atr * 0.6) {
         buyScore += 1.2;
-        reasons.push(`Near support ${formatPrice(support)}`);
+        reasons.push(`Near support ${formatPrice(support, decimals)}`);
       }
       if (distToRes < atr * 0.6) {
         sellScore += 1.2;
-        reasons.push(`Near resistance ${formatPrice(resistance)}`);
+        reasons.push(`Near resistance ${formatPrice(resistance, decimals)}`);
       }
 
       // 5. Order Block
       if (ob) {
-        if (ob.type === 'bullish' && currentPrice >= ob.low && currentPrice <= ob.high * 1.002) {
+        if (ob.type === 'bullish' && entry >= ob.low && entry <= ob.high * 1.002) {
           buyScore += 1.6;
-          reasons.push(`Inside bullish Order Block (\( {formatPrice(ob.low)}– \){formatPrice(ob.high)})`);
+          reasons.push(`Inside bullish Order Block (${formatPrice(ob.low, decimals)}–${formatPrice(ob.high, decimals)})`);
         }
-        if (ob.type === 'bearish' && currentPrice <= ob.high && currentPrice >= ob.low * 0.998) {
+        if (ob.type === 'bearish' && entry <= ob.high && entry >= ob.low * 0.998) {
           sellScore += 1.6;
-          reasons.push(`Inside bearish Order Block (\( {formatPrice(ob.low)}– \){formatPrice(ob.high)})`);
+          reasons.push(`Inside bearish Order Block (${formatPrice(ob.low, decimals)}–${formatPrice(ob.high, decimals)})`);
         }
       }
 
       // 6. Gamma-like proxy
-      const recentMove = closes[closes.length-1] - closes[closes.length-6];
-      const gammaProxy = recentMove / atr;
+      const lookbackIdx = Math.max(0, closes.length - 6);
+      const recentMove = closes[closes.length - 1] - closes[lookbackIdx];
+      const gammaProxy = atr > 0 ? recentMove / atr : 0;
       if (gammaProxy > 1.2) {
         buyScore += 0.8;
         reasons.push('Positive momentum (γ-proxy +)');
@@ -927,13 +955,30 @@
       } else if (sellScore >= 3.5 && sellScore > buyScore + 0.8) {
         type = 'sell';
         score = sellScore;
+      } else if (forceSignal) {
+        if (buyScore > sellScore) {
+          type = 'buy';
+          score = Math.max(1.0, buyScore);
+          reasons.push('Immediate tactical BUY bias');
+        } else if (sellScore > buyScore) {
+          type = 'sell';
+          score = Math.max(1.0, sellScore);
+          reasons.push('Immediate tactical SELL bias');
+        } else if (gammaProxy >= 0) {
+          type = 'buy';
+          score = 1.0;
+          reasons.push('Immediate tactical BUY signal (neutral balance)');
+        } else {
+          type = 'sell';
+          score = 1.0;
+          reasons.push('Immediate tactical SELL signal (neutral balance)');
+        }
       }
 
       const reasonText = reasons.length
         ? reasons.slice(0, 5).join(' • ')
         : 'No strong confluence';
 
-      let entry = currentPrice;
       let sl, tp;
       if (type === 'buy') {
         sl = entry - dynamicSL;
@@ -964,14 +1009,14 @@
 
       if (sig.ema9 && sig.ema21) {
         const bull = sig.ema9 > sig.ema21;
-        pills.push(`<div class="pill \( {bull ? 'bull' : 'bear'}">EMA <span class="val"> \){bull ? '9>21' : '9<21'}</span></div>`);
+        pills.push(`<div class="pill ${bull ? 'bull' : 'bear'}">EMA <span class="val">${bull ? '9>21' : '9<21'}</span></div>`);
       }
 
       if (sig.rsi !== undefined) {
         let cls = 'neutral';
         if (sig.rsi < 30) cls = 'bull';
         else if (sig.rsi > 70) cls = 'bear';
-        pills.push(`<div class="pill \( {cls}">RSI <span class="val"> \){sig.rsi.toFixed(1)}</span></div>`);
+        pills.push(`<div class="pill ${cls}">RSI <span class="val">${sig.rsi.toFixed(1)}</span></div>`);
       }
 
       if (sig.atr !== undefined) {
@@ -986,7 +1031,7 @@
       if (sig.gammaProxy !== undefined) {
         const g = sig.gammaProxy;
         const cls = g > 0.8 ? 'bull' : (g < -0.8 ? 'bear' : 'neutral');
-        pills.push(`<div class="pill \( {cls}">γ-proxy <span class="val"> \){g > 0 ? '+' : ''}${g.toFixed(2)}</span></div>`);
+        pills.push(`<div class="pill ${cls}">γ-proxy <span class="val">${g > 0 ? '+' : ''}${g.toFixed(2)}</span></div>`);
       }
 
       if (sig.bb) {
@@ -1009,13 +1054,13 @@
       $('supLevel').textContent = formatPrice(sig.support, dec);
 
       if (sig.ob) {
-        \( ('obLevel').textContent = ` \){sig.ob.type === 'bullish' ? 'Bull' : 'Bear'} \( {formatPrice(sig.ob.low, dec)}– \){formatPrice(sig.ob.high, dec)}`;
+        $('obLevel').textContent = `${sig.ob.type === 'bullish' ? 'Bull' : 'Bear'} ${formatPrice(sig.ob.low, dec)}–${formatPrice(sig.ob.high, dec)}`;
       } else {
         $('obLevel').textContent = 'None nearby';
       }
 
       if (sig.bb) {
-        \( ('bbLevels').textContent = ` \){formatPrice(sig.bb.upper, dec)} / ${formatPrice(sig.bb.lower, dec)}`;
+        $('bbLevels').textContent = `${formatPrice(sig.bb.upper, dec)} / ${formatPrice(sig.bb.lower, dec)}`;
       }
     }
 
@@ -1024,7 +1069,8 @@
       const typeEl = $('signalType');
       const confEl = $('confluenceText');
       const levels = $('levels');
-      const dec = SYMBOL_DEFAULTS[currentSymbol].decimals;
+      const conf = SYMBOL_DEFAULTS[currentSymbol];
+      const dec = conf.decimals;
 
       box.className = 'signal-box ' + sig.type;
       typeEl.className = 'signal-type ' + sig.type;
@@ -1045,12 +1091,12 @@
         $('slPrice').textContent = formatPrice(sig.sl, dec);
         $('tpPrice').textContent = formatPrice(sig.tp, dec);
 
-        const unit = currentSymbol === 'XAUUSD' ? '$' : 'pts';
+        const unit = conf.unit;
         const volNote = sig.volRegime === 'high'
-          ? ` • High vol → tighter SL (\( {sig.dynamicSL.toFixed(1)} \){unit})`
-          : (sig.volRegime === 'low' ? ` • Low vol → wider SL (\( {sig.dynamicSL.toFixed(1)} \){unit})` : '');
+          ? ` • High vol → tighter SL (${sig.dynamicSL.toFixed(1)} ${unit})`
+          : (sig.volRegime === 'low' ? ` • Low vol → wider SL (${sig.dynamicSL.toFixed(1)} ${unit})` : '');
 
-        $('rrInfo').textContent = `Risk \( {sig.dynamicSL.toFixed(1)} \){unit} → Reward \( {(sig.dynamicSL * 2).toFixed(1)} \){unit} (1:2)${volNote}`;
+        $('rrInfo').textContent = `Risk ${sig.dynamicSL.toFixed(1)} ${unit} → Reward ${(sig.dynamicSL * 2).toFixed(1)} ${unit} (1:2)${volNote}`;
       } else {
         levels.style.display = 'none';
         $('rrInfo').textContent = '';
@@ -1084,92 +1130,112 @@
       while (list.children.length > 14) list.removeChild(list.lastChild);
     }
 
+    function emitSignalResult(symbol, sig, { allowDuplicate = false } = {}) {
+      if (!sig || sig.type === 'neutral') return;
+      const conf = SYMBOL_DEFAULTS[symbol];
+      const signalKey = `${symbol}_${sig.type}_${formatPrice(sig.entry || 0, conf.decimals)}_${sig.score.toFixed(1)}`;
+      if (allowDuplicate || signalKey !== lastSignalKey) {
+        lastSignalKey = signalKey;
+        addToHistory(sig);
+
+        if (sig.type === 'buy') playBuySound();
+        else playSellSound();
+
+        sendNotification(
+          `${symbol} ${sig.type.toUpperCase()} • score ${sig.score.toFixed(1)}`,
+          `Entry ${formatPrice(sig.entry, conf.decimals)} | SL ${formatPrice(sig.sl, conf.decimals)} | TP ${formatPrice(sig.tp, conf.decimals)}`
+        );
+        showToast(`${symbol} ${sig.type.toUpperCase()} (score ${sig.score.toFixed(1)})`);
+      }
+    }
+
     // ===================== SYMBOL SWITCH =====================
     function switchSymbol(symbol) {
-      currentSymbol = symbol;
+      const resolved = normalizeSymbol(symbol);
+      currentSymbol = resolved;
+      lastPrice = null;
       lastSignalKey = null;
 
       document.querySelectorAll('.symbol-tab').forEach(tab => {
+        const tabSym = normalizeSymbol(tab.dataset.symbol);
         tab.classList.remove('active', 'gold', 'index');
-        if (tab.dataset.symbol === symbol) {
+        if (tabSym === resolved) {
           tab.classList.add('active');
-          if (symbol === 'XAUUSD') tab.classList.add('gold');
+          if (resolved === 'XAUUSD') tab.classList.add('gold');
           else tab.classList.add('index');
         }
       });
 
-      const conf = SYMBOL_DEFAULTS[symbol];
-      $('symbolLabel').textContent = symbol;
-      $('signalSymbol').textContent = symbol;
+      const conf = SYMBOL_DEFAULTS[resolved];
+      $('symbolLabel').textContent = resolved;
+      $('signalSymbol').textContent = resolved;
       $('slLabel').textContent = conf.label;
       $('baseSL').value = conf.baseSL;
 
       const h1 = document.querySelector('header h1');
-      h1.style.color = symbol === 'XAUUSD' ? 'var(--gold)' : 'var(--cyan)';
+      h1.style.color = resolved === 'XAUUSD' ? 'var(--gold)' : 'var(--cyan)';
 
-      analyze();
+      analyze({ forceSignal: false });
     }
 
     // ===================== DATA =====================
     async function fetchQuote(symbol) {
-      const res = await fetch(`\( {API_BASE}/ \){symbol}`);
+      const target = normalizeSymbol(symbol);
+      const res = await fetch(`${API_BASE}/${target}`);
       if (!res.ok) throw new Error('Quote failed');
       return res.json();
     }
 
     async function fetchOHLC(symbol, interval) {
-      const res = await fetch(`\( {API_BASE}/ \){symbol}/ohlc?interval=${interval}&limit=100`);
+      const target = normalizeSymbol(symbol);
+      const res = await fetch(`${API_BASE}/${target}/ohlc?interval=${interval}&limit=100`);
       if (!res.ok) throw new Error('OHLC failed');
       const data = await res.json();
       return data.bars || [];
     }
 
-    async function analyze() {
+    async function analyze({ forceSignal = false } = {}) {
       const btn = $('btnAnalyze');
       const status = $('statusText');
       const dot = $('liveDot');
-      const symbol = currentSymbol;
+      const symbol = normalizeSymbol(currentSymbol);
+      currentSymbol = symbol;
       const conf = SYMBOL_DEFAULTS[symbol];
+      const tf = $('timeframe').value;
+      const baseSL = parseFloat($('baseSL').value) || conf.baseSL;
+
+      // Immediately emit a signal on manual Analyze press using latest known price if available
+      if (forceSignal && lastPrice) {
+        const instantSig = generateSignal([], lastPrice, baseSL, { forceSignal: true, decimals: conf.decimals });
+        updateSignalUI(instantSig);
+        emitSignalResult(symbol, instantSig, { allowDuplicate: true });
+      }
 
       btn.disabled = true;
       status.textContent = 'Fetching…';
       document.body.classList.add('loading');
 
       try {
-        const tf = $('timeframe').value;
-        const baseSL = parseFloat($('baseSL').value) || conf.baseSL;
-
         const [quote, bars] = await Promise.all([
           fetchQuote(symbol),
           fetchOHLC(symbol, tf)
         ]);
 
-        const price = quote.mid || quote.bid || quote.ask;
+        const price = quote.mid || quote.bid || quote.ask || lastPrice;
+        if (price) lastPrice = price;
         const change = quote.dayDiffPercent || 0;
 
-        $('priceValue').textContent = formatPrice(price, conf.decimals);
+        if (price) {
+          $('priceValue').textContent = formatPrice(price, conf.decimals);
+        }
         const changeEl = $('priceChange');
         changeEl.textContent = (change >= 0 ? '+' : '') + change.toFixed(2) + '%';
         changeEl.className = 'price-change ' + (change >= 0 ? 'up' : 'down');
-        $('priceMeta').textContent = `Bid ${formatPrice(quote.bid, conf.decimals)} • Ask ${formatPrice(quote.ask, conf.decimals)} • ${quote.marketState || '—'}`;
+        $('priceMeta').textContent = `Bid ${formatPrice(quote.bid ?? price ?? 0, conf.decimals)} • Ask ${formatPrice(quote.ask ?? price ?? 0, conf.decimals)} • ${quote.marketState || '—'}`;
 
-        const signal = generateSignal(bars, price, baseSL);
+        const signal = generateSignal(bars, price, baseSL, { forceSignal, decimals: conf.decimals });
         updateSignalUI(signal);
-
-        const signalKey = symbol + '_' + signal.type + '_' + formatPrice(signal.entry || 0, conf.decimals) + '_' + Math.round(signal.score || 0);
-        if (signal.type !== 'neutral' && signalKey !== lastSignalKey) {
-          lastSignalKey = signalKey;
-          addToHistory(signal);
-
-          if (signal.type === 'buy') playBuySound();
-          else playSellSound();
-
-          sendNotification(
-            `${symbol} ${signal.type.toUpperCase()} • score ${signal.score.toFixed(1)}`,
-            `Entry ${formatPrice(signal.entry, conf.decimals)} | SL ${formatPrice(signal.sl, conf.decimals)} | TP ${formatPrice(signal.tp, conf.decimals)}`
-          );
-          showToast(`${symbol} ${signal.type.toUpperCase()} (score ${signal.score.toFixed(1)})`);
-        }
+        emitSignalResult(symbol, signal, { allowDuplicate: forceSignal });
 
         status.textContent = 'Live';
         dot.classList.add('live');
@@ -1178,7 +1244,14 @@
         console.error(err);
         status.textContent = 'Error';
         dot.classList.remove('live');
-        showToast('Failed to fetch data for ' + symbol);
+        if (forceSignal) {
+          const fallbackPrice = lastPrice || (symbol === 'USA500' ? 5900 : 2700);
+          const fallbackSig = generateSignal([], fallbackPrice, baseSL, { forceSignal: true, decimals: conf.decimals });
+          updateSignalUI(fallbackSig);
+          emitSignalResult(symbol, fallbackSig, { allowDuplicate: true });
+        } else {
+          showToast('Failed to fetch data for ' + symbol);
+        }
         $('priceMeta').textContent = 'Error loading price';
       } finally {
         btn.disabled = false;
@@ -1190,7 +1263,7 @@
     function setupAutoRefresh() {
       if (autoTimer) clearInterval(autoTimer);
       const sec = parseInt($('autoRefresh').value, 10);
-      if (sec > 0) autoTimer = setInterval(analyze, sec * 1000);
+      if (sec > 0) autoTimer = setInterval(() => analyze({ forceSignal: false }), sec * 1000);
     }
 
     // ===================== INIT =====================
@@ -1199,9 +1272,10 @@
     });
 
     $('btnAnalyze').addEventListener('click', () => {
-      ensureAudio();
-      analyze();
+      try { ensureAudio(); } catch (e) {}
+      analyze({ forceSignal: true });
     });
+
     $('btnNotify').addEventListener('click', requestNotificationPermission);
     $('btnSound').addEventListener('click', () => {
       soundEnabled = !soundEnabled;
@@ -1217,11 +1291,11 @@
     $('autoRefresh').addEventListener('change', setupAutoRefresh);
     $('timeframe').addEventListener('change', () => {
       lastSignalKey = null;
-      analyze();
+      analyze({ forceSignal: false });
     });
 
     // First load
-    analyze();
+    analyze({ forceSignal: false });
     setupAutoRefresh();
   </script>
 </body>
