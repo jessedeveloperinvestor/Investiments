@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Multi-Asset Signal Tool • XAUUSD + USA500</title>
+  <title>US500 Signal Tool • S&P 500 Index</title>
   <style>
     :root {
       --bg: #0b0e11;
@@ -433,24 +433,23 @@
 <body>
   <div class="container">
     <header>
-      <h1>Multi-Asset Signal Tool</h1>
-      <p>XAUUSD + USA500 • 1–5m • EMA + Bollinger + Order Blocks + S/R + Volatility-adjusted SL • 1:2 R:R</p>
+      <h1>US500 Signal Tool</h1>
+      <p>S&amp;P 500 (US500) • 1–5m / 15m • EMA + Bollinger + Order Blocks + S/R + ATR vol-adjusted SL • 1:2 R:R</p>
     </header>
 
     <div class="disclaimer">
-      ⚠ Educational demo only. Not financial advice. Short-term trading of gold and indices carries high risk of loss. True options Gamma Exposure is approximated via momentum proxy.
+      ⚠ Educational demo only. Not financial advice. Short-term trading of the S&amp;P 500 / equity index futures &amp; CFDs carries high risk of loss. Gamma Exposure is a momentum proxy only — not real options GEX.
     </div>
 
-    <!-- Symbol Tabs -->
+    <!-- Symbol (US500 only) -->
     <div class="symbol-tabs">
-      <div class="symbol-tab active gold" data-symbol="XAUUSD" id="tabXAU">🥇 XAUUSD (Gold)</div>
-      <div class="symbol-tab" data-symbol="USA500" id="tabUS500">📈 USA500 (S&P 500)</div>
+      <div class="symbol-tab active index" data-symbol="USA500" id="tabUS500">📈 US500 (S&amp;P 500 Index)</div>
     </div>
 
     <!-- Price + Controls -->
     <div class="grid-2">
       <div class="card">
-        <h2>Live Price — <span id="symbolLabel">XAUUSD</span></h2>
+        <h2>Live Price — <span id="symbolLabel">US500</span></h2>
         <div class="price-display">
           <div class="price-value" id="priceValue">—</div>
           <div class="price-change" id="priceChange">—</div>
@@ -467,12 +466,14 @@
             <select id="timeframe">
               <option value="1m">1 minute</option>
               <option value="5m" selected>5 minutes</option>
+              <option value="15m">15 minutes</option>
+              <option value="1h">1 hour</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label id="slLabel">Base SL ($)</label>
-            <input type="number" id="baseSL" value="5.0" min="0.5" step="0.5" title="Adjusted by volatility. High vol → tighter SL." />
+            <label id="slLabel">Base SL (pts)</label>
+            <input type="number" id="baseSL" value="12.0" min="1" step="0.5" title="Adjusted by volatility. High vol → tighter SL." />
           </div>
 
           <div class="form-group">
@@ -506,7 +507,7 @@
 
     <!-- Signal -->
     <div class="card">
-      <h2>Current Signal — <span id="signalSymbol">XAUUSD</span></h2>
+      <h2>Current Signal — <span id="signalSymbol">US500</span></h2>
       <div class="signal-box neutral" id="signalBox">
         <div class="signal-type neutral" id="signalType">NO SIGNAL</div>
         <div class="confluence" id="confluenceText">Click “Analyze Now” or wait for auto-refresh</div>
@@ -554,8 +555,8 @@
     </div>
 
     <div class="footer">
-      Data by <a href="https://biquote.io" target="_blank" rel="noopener">biquote.io</a> •
-      Same multi-confluence engine for both assets: EMA crossover • Bollinger Bands • Order Blocks • S/R • ATR Volatility • Std Dev • γ-proxy •
+      Data: <a href="https://biquote.io" target="_blank" rel="noopener">biquote.io</a> + Yahoo Finance (^GSPC) fallback •
+      US500 engine: EMA crossover • Bollinger • Order Blocks • S/R • ATR vol regime • Std Dev • γ-proxy •
       Sound + Browser notifications
     </div>
   </div>
@@ -565,17 +566,31 @@
   <script>
     // ===================== STATE =====================
     const API_BASE = 'https://biquote.io/api';
+    const YAHOO_SYMBOL = '^GSPC'; // S&P 500 index
 
     const SYMBOL_DEFAULTS = {
-      XAUUSD: { baseSL: 5.0, label: 'Base SL ($)', unit: '$', decimals: 2, name: 'XAUUSD (Gold)' },
-      USA500: { baseSL: 8.0, label: 'Base SL (pts)', unit: 'pts', decimals: 2, name: 'USA500 (S&P 500)' }
+      USA500: {
+        baseSL: 12.0,
+        label: 'Base SL (pts)',
+        unit: 'pts',
+        decimals: 2,
+        name: 'US500 (S&P 500)',
+        display: 'US500',
+        // Index-specific: min ATR floor in points, session context
+        atrFloor: 2.5,
+        sessionHint: 'US cash session (09:30–16:00 ET) is highest liquidity; overnight gaps are common.'
+      }
     };
 
     function normalizeSymbol(symbol) {
-      return symbol === 'US500' ? 'USA500' : symbol;
+      const s = String(symbol || 'USA500').toUpperCase().trim();
+      if (s === 'US500' || s === 'SPX' || s === 'SP500' || s === '^GSPC' || s === 'GSPC') return 'USA500';
+      if (s === 'USA500') return 'USA500';
+      // Force everything to USA500 — tool is US500-only
+      return 'USA500';
     }
 
-    let currentSymbol = 'XAUUSD';
+    let currentSymbol = 'USA500';
     let lastPrice = null;
     let lastSignalKey = null;
     let autoTimer = null;
@@ -796,7 +811,7 @@
         if (!forceSignal || !entry) {
           return { type: 'neutral', reason: 'Not enough candle data (need ~35+ bars)', score: 0, entry };
         }
-        const dynamicSL = Math.max(1.0, baseSL);
+        const dynamicSL = Math.max(2.5, baseSL);
         const type = sorted.length >= 2 && sorted[sorted.length - 1].close < sorted[0].close ? 'sell' : 'buy';
         const sl = type === 'buy' ? entry - dynamicSL : entry + dynamicSL;
         const tp = type === 'buy' ? entry + dynamicSL * 2 : entry - dynamicSL * 2;
@@ -851,7 +866,8 @@
         slMultiplier = 1.25;
       }
 
-      const dynamicSL = Math.max(1.0, baseSL * slMultiplier);
+      const confSL = SYMBOL_DEFAULTS.USA500;
+      const dynamicSL = Math.max(confSL.atrFloor || 2.5, baseSL * slMultiplier);
 
       // Confluence scoring
       let buyScore = 0;
@@ -975,9 +991,18 @@
         }
       }
 
+      // US500-specific recommendation layer
+      if (type === 'buy') {
+        reasons.push('US500 bias: favor long toward resistance / prior swing high; watch cash-open gap fill');
+      } else if (type === 'sell') {
+        reasons.push('US500 bias: favor short toward support / prior swing low; respect overnight gap risk');
+      } else {
+        reasons.push('US500: wait for clearer EMA/BB confluence or S/R reaction before sizing');
+      }
+
       const reasonText = reasons.length
-        ? reasons.slice(0, 5).join(' • ')
-        : 'No strong confluence';
+        ? reasons.slice(0, 6).join(' • ')
+        : 'No strong confluence on US500';
 
       let sl, tp;
       if (type === 'buy') {
@@ -1152,46 +1177,123 @@
     // ===================== SYMBOL SWITCH =====================
     function switchSymbol(symbol) {
       const resolved = normalizeSymbol(symbol);
-      currentSymbol = resolved;
+      currentSymbol = 'USA500';
       lastPrice = null;
       lastSignalKey = null;
 
       document.querySelectorAll('.symbol-tab').forEach(tab => {
-        const tabSym = normalizeSymbol(tab.dataset.symbol);
         tab.classList.remove('active', 'gold', 'index');
-        if (tabSym === resolved) {
-          tab.classList.add('active');
-          if (resolved === 'XAUUSD') tab.classList.add('gold');
-          else tab.classList.add('index');
-        }
+        tab.classList.add('active', 'index');
       });
 
-      const conf = SYMBOL_DEFAULTS[resolved];
-      $('symbolLabel').textContent = resolved;
-      $('signalSymbol').textContent = resolved;
+      const conf = SYMBOL_DEFAULTS.USA500;
+      $('symbolLabel').textContent = conf.display || 'US500';
+      $('signalSymbol').textContent = conf.display || 'US500';
       $('slLabel').textContent = conf.label;
       $('baseSL').value = conf.baseSL;
 
-      const h1 = document.querySelector('header h1');
-      h1.style.color = resolved === 'XAUUSD' ? 'var(--gold)' : 'var(--cyan)';
+      const h1 = document.querySelector('header p');
+      if (h1) h1.textContent = 'S&P 500 (US500) • short-term confluence signals • vol-adjusted SL • 1:2 R:R';
 
       analyze({ forceSignal: false });
     }
 
     // ===================== DATA =====================
+    // ---------- Yahoo helpers (US500 / ^GSPC fallback) ----------
+    function yahooInterval(tf) {
+      const map = { '1m': '1m', '5m': '5m', '15m': '15m', '1h': '60m', '60m': '60m', '1d': '1d' };
+      return map[tf] || '5m';
+    }
+    function yahooRange(tf) {
+      // Enough bars for EMA21 / BB20 / ATR14
+      if (tf === '1m') return '1d';
+      if (tf === '5m') return '5d';
+      if (tf === '15m') return '10d';
+      if (tf === '1h' || tf === '60m') return '1mo';
+      return '5d';
+    }
+    async function fetchJsonViaProxy(url) {
+      const proxies = [
+        u => u,
+        u => 'https://corsproxy.io/?' + encodeURIComponent(u),
+        u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u)
+      ];
+      let lastErr;
+      for (const p of proxies) {
+        try {
+          const res = await fetch(p(url), { signal: AbortSignal.timeout(12000) });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return await res.json();
+        } catch (e) { lastErr = e; }
+      }
+      throw lastErr || new Error('All proxies failed');
+    }
+
+    async function fetchYahooQuote() {
+      const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(YAHOO_SYMBOL)}?range=1d&interval=1m`;
+      const j = await fetchJsonViaProxy(url);
+      const r = j?.chart?.result?.[0];
+      if (!r) throw new Error('Yahoo quote empty');
+      const meta = r.meta || {};
+      const price = meta.regularMarketPrice ?? meta.chartPreviousClose;
+      const prev = meta.chartPreviousClose ?? meta.previousClose ?? price;
+      const dayDiffPercent = prev ? ((price - prev) / prev) * 100 : 0;
+      return {
+        mid: price,
+        bid: price,
+        ask: price,
+        dayDiffPercent,
+        marketState: meta.marketState || '—',
+        source: 'yahoo'
+      };
+    }
+
+    async function fetchYahooOHLC(interval) {
+      const yi = yahooInterval(interval);
+      const yr = yahooRange(interval);
+      const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(YAHOO_SYMBOL)}?range=${yr}&interval=${yi}`;
+      const j = await fetchJsonViaProxy(url);
+      const r = j?.chart?.result?.[0];
+      if (!r) throw new Error('Yahoo OHLC empty');
+      const ts = r.timestamp || [];
+      const q = r.indicators?.quote?.[0] || {};
+      const bars = [];
+      for (let i = 0; i < ts.length; i++) {
+        const o = q.open?.[i], h = q.high?.[i], l = q.low?.[i], c = q.close?.[i];
+        if (o == null || h == null || l == null || c == null) continue;
+        bars.push({ time: ts[i] * 1000, open: o, high: h, low: l, close: c, isOpen: false });
+      }
+      return bars;
+    }
+
     async function fetchQuote(symbol) {
       const target = normalizeSymbol(symbol);
-      const res = await fetch(`${API_BASE}/${target}`);
-      if (!res.ok) throw new Error('Quote failed');
-      return res.json();
+      // Primary: biquote USA500
+      try {
+        const res = await fetch(`${API_BASE}/${target}`, { signal: AbortSignal.timeout(8000) });
+        if (!res.ok) throw new Error('Quote failed');
+        const data = await res.json();
+        data.source = data.source || 'biquote';
+        return data;
+      } catch (e) {
+        console.warn('biquote quote failed, Yahoo fallback', e);
+        return await fetchYahooQuote();
+      }
     }
 
     async function fetchOHLC(symbol, interval) {
       const target = normalizeSymbol(symbol);
-      const res = await fetch(`${API_BASE}/${target}/ohlc?interval=${interval}&limit=100`);
-      if (!res.ok) throw new Error('OHLC failed');
-      const data = await res.json();
-      return data.bars || [];
+      try {
+        const res = await fetch(`${API_BASE}/${target}/ohlc?interval=${interval}&limit=120`, { signal: AbortSignal.timeout(10000) });
+        if (!res.ok) throw new Error('OHLC failed');
+        const data = await res.json();
+        const bars = data.bars || [];
+        if (bars.length >= 20) return bars;
+        throw new Error('Insufficient biquote bars');
+      } catch (e) {
+        console.warn('biquote OHLC failed, Yahoo fallback', e);
+        return await fetchYahooOHLC(interval);
+      }
     }
 
     async function analyze({ forceSignal = false } = {}) {
@@ -1231,7 +1333,7 @@
         const changeEl = $('priceChange');
         changeEl.textContent = (change >= 0 ? '+' : '') + change.toFixed(2) + '%';
         changeEl.className = 'price-change ' + (change >= 0 ? 'up' : 'down');
-        $('priceMeta').textContent = `Bid ${formatPrice(quote.bid ?? price ?? 0, conf.decimals)} • Ask ${formatPrice(quote.ask ?? price ?? 0, conf.decimals)} • ${quote.marketState || '—'}`;
+        $('priceMeta').textContent = `Bid ${formatPrice(quote.bid ?? price ?? 0, conf.decimals)} • Ask ${formatPrice(quote.ask ?? price ?? 0, conf.decimals)} • ${quote.marketState || '—'} • src ${quote.source || 'biquote'}`;
 
         const signal = generateSignal(bars, price, baseSL, { forceSignal, decimals: conf.decimals });
         updateSignalUI(signal);
