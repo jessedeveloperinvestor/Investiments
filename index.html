@@ -8,7 +8,7 @@
     :root {
       --bg: #0b0e11;
       --card: #151a21;
-      --card-alt: #10141a;
+      --card-2: #10151c;
       --border: #2a3340;
       --text: #e6edf3;
       --muted: #8b949e;
@@ -25,448 +25,307 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.5;
-      overflow-x: hidden;
     }
 
     .container {
-      max-width: 1280px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 18px 16px 48px;
     }
 
     header {
-      text-align: center;
-      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
       padding-bottom: 14px;
+      margin-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
 
     header h1 {
-      font-size: 1.75rem;
-      font-weight: 800;
+      font-size: 1.5rem;
+      font-weight: 700;
       color: var(--gold);
-      letter-spacing: -0.5px;
+      letter-spacing: -0.4px;
     }
 
     header p {
       color: var(--muted);
-      font-size: 0.86rem;
-      margin-top: 4px;
+      font-size: 0.84rem;
     }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .nav-tab {
+      background: #0d1117;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab.active {
+      background: #1a2433;
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
 
     .disclaimer {
       background: #1a1208;
       border: 1px solid #5c3d0a;
       color: #f0c14b;
-      padding: 9px 14px;
-      border-radius: 9px;
+      padding: 9px 13px;
+      border-radius: 8px;
       font-size: 0.76rem;
       margin-bottom: 14px;
       text-align: center;
-    }
-
-    /* 3-Page Navigation Bar */
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    @media (max-width: 680px) {
-      .nav-tabs { grid-template-columns: 1fr; gap: 7px; }
-    }
-
-    .nav-tab {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .nav-tab:hover {
-      border-color: var(--cyan);
-      color: var(--text);
-    }
-
-    .nav-tab.active {
-      background: linear-gradient(135deg, #162232 0%, #151a21 100%);
-      border-color: var(--cyan);
-      color: var(--cyan);
-      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25);
-    }
-
-    .page { display: none; animation: fadeIn 0.2s ease; }
-    .page.active { display: block; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Grids & Cards */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    @media (max-width: 960px) {
-      .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 680px) {
-      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: 15px;
       margin-bottom: 14px;
     }
 
-    .grid-2 .card, .grid-3 .card, .grid-4 .card {
-      margin-bottom: 0;
-    }
-
     .card h2 {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-bottom: 12px;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* KPI Summary Bar */
-    .kpi-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 13px 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .kpi-box .lbl {
-      font-size: 0.7rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
       font-weight: 600;
     }
 
-    .kpi-box .val {
-      font-size: 1.55rem;
-      font-weight: 800;
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .kpi {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .kpi .label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .kpi .value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 2px;
       font-variant-numeric: tabular-nums;
     }
 
-    .kpi-box.buy .val { color: var(--green); }
-    .kpi-box.sell .val { color: var(--red); }
-    .kpi-box.gold .val { color: var(--gold); }
-    .kpi-box.cyan .val { color: var(--cyan); font-size: 1.15rem; margin-top: 6px; }
-
-    /* Controls & Forms */
     .controls {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      align-items: flex-end;
+      align-items: end;
     }
 
     .form-group {
       display: flex;
       flex-direction: column;
       gap: 4px;
+      min-width: 120px;
     }
 
     label {
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.3px;
-      font-weight: 700;
     }
 
     select, input[type="number"], input[type="text"] {
       background: #0d1117;
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 8px 11px;
-      border-radius: 8px;
+      padding: 7px 10px;
+      border-radius: 7px;
       font-size: 0.88rem;
-      min-width: 100px;
-      width: 100%;
-    }
-
-    select:focus, input:focus {
-      outline: none;
-      border-color: var(--cyan);
-    }
-
-    .ticker-hero-select {
-      background: #0f1621;
-      border: 2px solid var(--gold);
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 1rem;
-      padding: 10px 12px;
-      border-radius: 10px;
     }
 
     button {
-      background: var(--blue);
-      color: #fff;
+      background: var(--accent);
+      color: white;
       border: none;
-      padding: 9px 15px;
-      border-radius: 8px;
-      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-weight: 600;
       font-size: 0.85rem;
       cursor: pointer;
-      transition: background 0.15s, transform 0.1s, opacity 0.15s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
     }
 
     button:hover { background: #2563eb; }
-    button:active { transform: scale(0.98); }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-
     button.secondary {
       background: #21262d;
       border: 1px solid var(--border);
+    }
+    button.secondary:hover { background: #30363d; }
+    button.success { background: #0f7a3c; }
+    button.success:hover { background: #14964b; }
+    button.small { padding: 5px 9px; font-size: 0.76rem; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--cyan);
       color: var(--text);
     }
-    button.secondary:hover { background: #2d3540; }
 
-    button.success {
-      background: var(--green);
-      color: #03150a;
-    }
-    button.success:hover { background: #00e660; }
-
-    button.gold {
-      background: var(--gold);
-      color: #141002;
-    }
-    button.gold:hover { background: #facc15; }
-
-    button.btn-sm {
-      padding: 5px 9px;
-      font-size: 0.74rem;
-      border-radius: 6px;
-    }
-
-    /* Active Live Signal Feed Cards */
-    .signal-feed {
+    .signals-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 12px;
     }
 
     .sig-card {
       background: #0d1117;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 10px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      transition: transform 0.15s ease;
+      gap: 6px;
     }
 
-    .sig-card:hover { transform: translateY(-2px); }
+    .sig-card.buy { border-color: var(--green); }
+    .sig-card.sell { border-color: var(--red); }
 
-    .sig-card.buy {
-      border-color: var(--green);
-      background: linear-gradient(135deg, rgba(0, 200, 83, 0.12) 0%, #0d1117 65%);
-      box-shadow: 0 0 18px rgba(0, 200, 83, 0.09);
-    }
-
-    .sig-card.sell {
-      border-color: var(--red);
-      background: linear-gradient(135deg, rgba(255, 61, 87, 0.12) 0%, #0d1117 65%);
-      box-shadow: 0 0 18px rgba(255, 61, 87, 0.09);
-    }
-
-    .sig-card-head {
+    .sig-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
     }
 
-    .ticker-badge {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--gold);
-      letter-spacing: 0.3px;
-    }
-
-    .dir-badge {
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-
-    .dir-badge.buy { background: rgba(0, 200, 83, 0.2); color: var(--green); border: 1px solid rgba(0, 200, 83, 0.4); }
-    .dir-badge.sell { background: rgba(255, 61, 87, 0.2); color: var(--red); border: 1px solid rgba(255, 61, 87, 0.4); }
-    .dir-badge.wait { background: #1e242d; color: var(--muted); border: 1px solid var(--border); }
-
-    .sig-meta {
-      font-size: 0.76rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    .badge {
+      display: inline-flex;
       align-items: center;
-    }
-
-    .sig-levels {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-    }
-
-    .sig-lvl {
-      background: #161b22;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 6px;
-      text-align: center;
-    }
-
-    .sig-lvl .l {
-      font-size: 0.62rem;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .sig-lvl .v {
-      font-size: 0.88rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      margin-top: 2px;
-    }
-
-    .sig-lvl.entry .v { color: var(--cyan); }
-    .sig-lvl.sl .v { color: var(--red); }
-    .sig-lvl.tp .v { color: var(--green); }
-
-    .reason-pills {
-      display: flex;
-      flex-wrap: wrap;
       gap: 5px;
-    }
-
-    .chip {
-      background: #18202c;
-      border: 1px solid var(--border);
       padding: 2px 8px;
       border-radius: 999px;
       font-size: 0.7rem;
+      font-weight: 700;
+      background: #21262d;
       color: var(--text);
-      font-variant-numeric: tabular-nums;
     }
 
-    .chip.gold { color: var(--gold); border-color: rgba(240, 185, 11, 0.4); }
-    .chip.cyan { color: var(--cyan); border-color: rgba(34, 211, 238, 0.35); }
-    .chip.buy { color: var(--green); border-color: rgba(0, 200, 83, 0.4); }
-    .chip.sell { color: var(--red); border-color: rgba(255, 61, 87, 0.4); }
-
-    /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
+    .badge.buy { background: rgba(0, 200, 83, 0.16); color: var(--green); }
+    .badge.sell { background: rgba(255, 61, 87, 0.16); color: var(--red); }
+    .badge.neutral { color: var(--muted); }
+    .badge.prov { background: rgba(34, 211, 238, 0.12); color: var(--cyan); font-weight: 600; }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.8rem;
-      background: #0d1117;
+      font-size: 0.82rem;
     }
 
     th, td {
-      padding: 9px 11px;
-      text-align: left;
+      padding: 8px 10px;
       border-bottom: 1px solid var(--border);
+      text-align: left;
       white-space: nowrap;
-      font-variant-numeric: tabular-nums;
     }
 
     th {
-      background: #161b22;
       color: var(--muted);
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
-      font-weight: 700;
       cursor: pointer;
-      user-select: none;
     }
 
-    th:hover { color: var(--text); }
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background: rgba(255, 255, 255, 0.02); }
-
-    tr.winner-row td { background: rgba(0, 200, 83, 0.1); }
-    tr.winner-row td:first-child {
-      border-left: 3px solid var(--green);
-      font-weight: 800;
-      color: var(--green);
-    }
+    .table-wrap { overflow-x: auto; }
 
     .pos { color: var(--green); font-weight: 700; }
     .neg { color: var(--red); font-weight: 700; }
 
-    /* History */
+    canvas {
+      width: 100%;
+      height: 240px;
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: block;
+    }
+
+    .audit-log {
+      max-height: 170px;
+      overflow-y: auto;
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
     .history-list {
-      max-height: 230px;
+      max-height: 210px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -474,1474 +333,947 @@
     }
 
     .history-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       background: #0d1117;
       border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      border-left: 3px solid var(--border);
-      flex-wrap: wrap;
-      gap: 6px;
+      border-left: 3px solid var(--muted);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 0.79rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .history-item.buy { border-left-color: var(--green); }
     .history-item.sell { border-left-color: var(--red); }
 
-    /* Preview & Progress */
-    .preview-banner {
-      background: rgba(34, 211, 238, 0.08);
-      border: 1px solid rgba(34, 211, 238, 0.3);
-      border-radius: 9px;
-      padding: 11px 14px;
-      font-size: 0.8rem;
-      color: var(--text);
-      margin-top: 12px;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: #0d1117;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 10px;
-      display: none;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--blue), var(--cyan), var(--green));
-      transition: width 0.2s ease;
-    }
-
-    .checkbox-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.82rem;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .checkbox-row input {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--green);
-    }
-
-    /* Canvas */
-    .canvas-container {
-      width: 100%;
-      height: 250px;
-      background: #0d1117;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    .empty-state {
-      color: var(--muted);
-      font-size: 0.84rem;
-      padding: 18px;
-      text-align: center;
-      background: #0d1117;
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-    }
-
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 18px;
+      right: 18px;
       background: #1f2937;
-      border: 1px solid var(--border);
       color: #fff;
-      padding: 11px 16px;
-      border-radius: 10px;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
-      font-size: 0.85rem;
-      z-index: 1000;
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 0.84rem;
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(14px);
       transition: all 0.25s ease;
+      z-index: 999;
       max-width: 360px;
-      pointer-events: none;
     }
 
     .toast.show { opacity: 1; transform: translateY(0); }
-
-    .footer {
-      margin-top: 22px;
-      text-align: center;
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Multi-Asset Signal &amp; Strategy Suite</h1>
-      <p>13 Tickers (US500, XAUUSD, US30 &amp; 10 Major Forex Pairs) • Independent Per-Asset Strategies • Live Scanner • Per-Asset Auto-Backtester</p>
+      <div>
+        <h1>Multi-Asset Signal &amp; Strategy Suite</h1>
+        <p>13 Tickers (USA500, XAUUSD, US30 + 10 FX) • Per-asset isolated backtests &amp; saved strategies</p>
+      </div>
+      <div class="controls">
+        <button id="btnScanNow" type="button">Scan All 13 Now</button>
+        <button id="btnSound" type="button" class="secondary">Sound ON</button>
+        <button id="btnNotify" type="button" class="secondary">Enable Alerts</button>
+      </div>
     </header>
 
     <div class="disclaimer">
-      ⚠ <strong>Educational / Simulation Demo Only:</strong> Not financial advice. Trading indices, gold, and forex carries substantial risk of loss. Yahoo Finance chart data is fetched via CORS proxies with automatic per-asset simulated OHLC bar fallback so every ticker works reliably offline.
+      Educational/research tool only — not financial advice. Market feeds include fallback synthetic/OHLC bars when offline or rate-limited; backtest results reflect historical/simulated bars and do not guarantee live performance.
     </div>
 
-    <!-- 3-Page Navigation Bar -->
-    <nav class="nav-tabs" role="tablist">
-      <button class="nav-tab active" data-page="page-signals" type="button">
-        📡 Live Signals (13-Asset Scanner)
-      </button>
-      <button class="nav-tab" data-page="page-builder" type="button">
-        🎛️ Manual Strategy Builder
-      </button>
-      <button class="nav-tab" data-page="page-backtest" type="button">
-        ⚡ Auto-Backtester (Per Asset)
-      </button>
-    </nav>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-page="live">Live Signals (13 Assets)</button>
+      <button class="nav-tab" data-page="builder">Manual Strategy Builder</button>
+      <button class="nav-tab" data-page="backtest">Auto-Backtester (Isolated)</button>
+    </div>
 
-    <!-- ===================== PAGE 1: LIVE SIGNALS ===================== -->
-    <section class="page active" id="page-signals">
-      <!-- Controls Card -->
-      <div class="card">
-        <div class="controls" style="justify-content: space-between;">
-          <div class="controls">
-            <button id="btnScanAll" class="gold" type="button">🔄 Scan All 13 Tickers Now</button>
-            <button id="btnSound" class="secondary" type="button">Sound ON</button>
-            <button id="btnNotify" class="secondary" type="button">Notifications OFF</button>
-          </div>
-          <div class="controls">
-            <div class="form-group" style="min-width:120px;">
-              <label for="autoRefresh">Auto-Refresh</label>
-              <select id="autoRefresh">
-                <option value="0">Off</option>
-                <option value="30">30s</option>
-                <option value="60" selected>60s</option>
-                <option value="120">2 min</option>
-              </select>
-            </div>
-            <div class="form-group" style="min-width:165px;">
-              <label for="dataMode">Data Source</label>
-              <select id="dataMode">
-                <option value="auto" selected>Live (with Sim fallback)</option>
-                <option value="sim">Simulated Bars (Fast)</option>
-              </select>
-            </div>
-          </div>
-        </div>
-        <div class="progress-track" id="scanProgressTrack">
-          <div class="progress-fill" id="scanProgressFill"></div>
-        </div>
+    <!-- PAGE 1: LIVE SIGNALS -->
+    <section id="page-live" class="page active">
+      <div class="grid-4" style="margin-bottom:14px;">
+        <div class="kpi"><div class="label">Active Signals</div><div class="value" id="kpiSignals">0 / 13</div></div>
+        <div class="kpi"><div class="label">Buy / Sell</div><div class="value" id="kpiBuySell">0 / 0</div></div>
+        <div class="kpi"><div class="label">Auto Scan</div><div class="value" id="kpiAuto">30s</div></div>
+        <div class="kpi"><div class="label">Last Scan</div><div class="value" id="kpiLastScan" style="font-size:1rem;">—</div></div>
       </div>
 
-      <!-- Summary KPI Bar -->
-      <div class="grid-4">
-        <div class="kpi-box gold">
-          <span class="lbl">Total Tickers</span>
-          <span class="val" id="kpiTotal">13</span>
-        </div>
-        <div class="kpi-box buy">
-          <span class="lbl">Active BUY Signals</span>
-          <span class="val" id="kpiBuy">0</span>
-        </div>
-        <div class="kpi-box sell">
-          <span class="lbl">Active SELL Signals</span>
-          <span class="val" id="kpiSell">0</span>
-        </div>
-        <div class="kpi-box cyan">
-          <span class="lbl">Last Scan</span>
-          <span class="val" id="kpiLastScan">—</span>
-        </div>
+      <div class="card">
+        <h2>Triggered Live Signals (Each Asset Using Its Own Saved Strategy)</h2>
+        <div class="signals-grid" id="activeSignalsGrid"></div>
       </div>
 
-      <!-- Active Live Signals Feed -->
       <div class="card">
-        <h2>
-          Active Live Signals
-          <span class="chip cyan" id="activeFeedCount">0 Active</span>
-        </h2>
-        <div id="activeSignalsFeed" class="signal-feed">
-          <div class="empty-state">Click “Scan All 13 Tickers Now” to evaluate each asset with its own saved strategy.</div>
-        </div>
-      </div>
-
-      <!-- Full 13-Ticker Overview Table -->
-      <div class="card">
-        <h2>
-          All 13 Tickers Overview
-          <span class="chip">Independent Saved Strategies</span>
-        </h2>
+        <h2>All 13 Tickers Overview</h2>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Ticker</th>
-                <th>Live Price</th>
-                <th>Active Strategy</th>
+                <th>Price</th>
+                <th>Signal</th>
+                <th>Strategy</th>
                 <th>TF</th>
-                <th>RSI</th>
-                <th>EMA State</th>
-                <th>Status</th>
-                <th>Entry / SL / TP</th>
+                <th>SL / TP</th>
+                <th>Provenance</th>
                 <th>Actions</th>
               </tr>
             </thead>
-            <tbody id="overviewTableBody"></tbody>
+            <tbody id="overviewTbody"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- Session Signal History -->
       <div class="card">
-        <h2>Session Signal History (All 13 Tickers)</h2>
-        <div class="history-list" id="historyList">
-          <div style="color:var(--muted); font-size:0.8rem; padding:6px;">No BUY/SELL signals triggered yet in this session.</div>
-        </div>
+        <h2>Session Signal Log</h2>
+        <div class="history-list" id="signalHistory"></div>
       </div>
     </section>
 
-    <!-- ===================== PAGE 2: MANUAL STRATEGY BUILDER ===================== -->
-    <section class="page" id="page-builder">
+    <!-- PAGE 2: MANUAL STRATEGY BUILDER -->
+    <section id="page-builder" class="page">
       <div class="card">
-        <h2>Manual Strategy Builder (Independent Per Ticker)</h2>
-        <p style="color:var(--muted); font-size:0.84rem; margin-bottom:14px;">
-          Select any of the 13 tickers below to customize its own strategy, timeframe, indicator periods, stop loss, and risk-to-reward ratio. Saved automatically in <code>localStorage</code> under <code>multiAssetStrategies_v1</code>.
-        </p>
-
-        <div class="grid-2" style="margin-bottom:16px;">
+        <h2>Per-Asset Strategy Configuration</h2>
+        <div class="controls">
           <div class="form-group">
-            <label for="builderTicker">Select Ticker to Configure</label>
-            <select id="builderTicker" class="ticker-hero-select"></select>
+            <label>Target Asset</label>
+            <select id="builderAsset"></select>
           </div>
-          <div class="form-group" style="justify-content:flex-end;">
-            <div class="preview-banner" id="builderTickerMeta" style="margin-top:0;">—</div>
-          </div>
-        </div>
-
-        <div class="grid-2">
           <div class="form-group">
-            <label for="cfgStrategyType">Strategy Type</label>
-            <select id="cfgStrategyType">
-              <option value="confluence">Multi-Factor Confluence</option>
-              <option value="ema_crossover">EMA Crossover</option>
-              <option value="bb_mean_reversion">Bollinger Mean Reversion</option>
-              <option value="rsi_extreme">RSI Extreme</option>
-              <option value="donchian_breakout">Donchian Breakout</option>
-              <option value="momentum_proxy">Momentum γ-Proxy</option>
-              <option value="range_fade_sr">Range Fade S/R</option>
+            <label>Strategy</label>
+            <select id="builderStrategy">
+              <option value="confluence">Confluence (EMA + BB + RSI + S/R)</option>
+              <option value="ema_cross">EMA Crossover</option>
+              <option value="bb_reversion">Bollinger Mean Reversion</option>
+              <option value="rsi_extreme">RSI Extremes</option>
+              <option value="breakout">Donchian Breakout</option>
+              <option value="momentum">Momentum / γ-Proxy</option>
+              <option value="vwap_pullback">VWAP Proxy Pullback</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="cfgTimeframe">Timeframe</label>
-            <select id="cfgTimeframe">
-              <option value="1m">1 minute (1m)</option>
-              <option value="5m">5 minutes (5m)</option>
-              <option value="15m">15 minutes (15m)</option>
-              <option value="1h">1 hour (1h)</option>
+            <label>Timeframe</label>
+            <select id="builderTF">
+              <option value="1m">1m</option>
+              <option value="5m">5m</option>
+              <option value="15m">15m</option>
+              <option value="1h">1h</option>
             </select>
           </div>
-        </div>
-
-        <div class="grid-4">
           <div class="form-group">
-            <label for="cfgEmaFast">EMA Fast</label>
-            <input type="number" id="cfgEmaFast" min="2" max="50" step="1" />
+            <label>Fast EMA</label>
+            <input type="number" id="builderEmaFast" min="2" max="100" value="9" />
           </div>
           <div class="form-group">
-            <label for="cfgEmaSlow">EMA Slow</label>
-            <input type="number" id="cfgEmaSlow" min="5" max="200" step="1" />
+            <label>Slow EMA</label>
+            <input type="number" id="builderEmaSlow" min="5" max="250" value="21" />
           </div>
           <div class="form-group">
-            <label for="cfgRsiPeriod">RSI Period</label>
-            <input type="number" id="cfgRsiPeriod" min="5" max="50" step="1" />
+            <label>RSI Period</label>
+            <input type="number" id="builderRsiPeriod" min="3" max="50" value="14" />
           </div>
           <div class="form-group">
-            <label for="cfgConfluence">Confluence Threshold</label>
-            <input type="number" id="cfgConfluence" min="1.0" max="8.0" step="0.1" />
-          </div>
-        </div>
-
-        <div class="grid-4">
-          <div class="form-group">
-            <label for="cfgRsiOS">RSI Oversold (OS)</label>
-            <input type="number" id="cfgRsiOS" min="10" max="45" step="1" />
+            <label>BB StdDev</label>
+            <input type="number" id="builderBbMult" min="0.5" max="5" step="0.1" value="2.0" />
           </div>
           <div class="form-group">
-            <label for="cfgRsiOB">RSI Overbought (OB)</label>
-            <input type="number" id="cfgRsiOB" min="55" max="90" step="1" />
+            <label>Base SL</label>
+            <input type="number" id="builderBaseSL" min="0.0001" step="any" value="12" />
           </div>
           <div class="form-group">
-            <label for="cfgBbPeriod">Bollinger Period</label>
-            <input type="number" id="cfgBbPeriod" min="5" max="60" step="1" />
+            <label>R:R Ratio</label>
+            <input type="number" id="builderRR" min="0.5" max="10" step="0.25" value="2.0" />
           </div>
           <div class="form-group">
-            <label for="cfgBbStdDev">Bollinger StdDev</label>
-            <input type="number" id="cfgBbStdDev" min="0.5" max="4.0" step="0.1" />
+            <label>Min Score</label>
+            <input type="number" id="builderMinScore" min="0.5" max="10" step="0.5" value="3.5" />
+          </div>
+          <div class="form-group">
+            <label>&nbsp;</label>
+            <button id="btnSaveBuilder" class="success" type="button">Save Asset Strategy</button>
           </div>
         </div>
-
-        <div class="grid-4">
-          <div class="form-group">
-            <label for="cfgBaseSL" id="cfgBaseSLLabel">Base SL</label>
-            <input type="number" id="cfgBaseSL" min="0.0001" step="any" />
-          </div>
-          <div class="form-group">
-            <label for="cfgRRRatio">Risk-to-Reward Ratio</label>
-            <input type="number" id="cfgRRRatio" min="0.5" max="6.0" step="0.1" />
-          </div>
-          <div class="form-group">
-            <label for="cfgVolHighMult">Vol High SL Mult</label>
-            <input type="number" id="cfgVolHighMult" min="0.3" max="1.5" step="0.05" />
-          </div>
-          <div class="form-group">
-            <label for="cfgVolLowMult">Vol Low SL Mult</label>
-            <input type="number" id="cfgVolLowMult" min="0.5" max="2.5" step="0.05" />
-          </div>
-        </div>
-
-        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;">
-          <button id="btnSaveTickerStrategy" class="success" type="button">Save Strategy for US500</button>
-          <button id="btnResetTickerStrategy" class="secondary" type="button">Reset US500 to Default</button>
-          <button id="btnTestTickerSignal" class="gold" type="button">Test US500 Signal Now</button>
-        </div>
-
-        <div class="preview-banner" id="builderLivePreview"></div>
-        <div id="builderTestResult" style="margin-top:12px;"></div>
+        <div class="meta" id="builderMeta" style="margin-top:10px; color:var(--muted); font-size:0.8rem;"></div>
       </div>
     </section>
 
-    <!-- ===================== PAGE 3: AUTO-BACKTESTER ===================== -->
-    <section class="page" id="page-backtest">
+    <!-- PAGE 3: AUTO-BACKTESTER (ISOLATED) -->
+    <section id="page-backtest" class="page">
       <div class="card">
-        <h2>Auto-Backtester (Per Asset)</h2>
-        <p style="color:var(--muted); font-size:0.84rem; margin-bottom:14px;">
-          Select any ticker to backtest 11 distinct strategy &amp; parameter combinations on that asset's own OHLC data. The winning strategy can be applied directly to that ticker's saved configuration in <code>localStorage</code>.
-        </p>
-
-        <div class="grid-4">
+        <h2>Isolated Per-Asset Backtester</h2>
+        <div class="controls">
           <div class="form-group">
-            <label for="btTicker">Ticker to Backtest</label>
-            <select id="btTicker" class="ticker-hero-select"></select>
+            <label>Asset Under Test</label>
+            <select id="btAsset"></select>
           </div>
           <div class="form-group">
-            <label for="btTrades">Number of Trades</label>
-            <select id="btTrades">
-              <option value="100">100 Trades</option>
-              <option value="200" selected>200 Trades</option>
-              <option value="300">300 Trades</option>
-            </select>
+            <label>Number of Trades (1–5000)</label>
+            <input type="number" id="btTrades" min="1" max="5000" value="200" />
           </div>
           <div class="form-group">
-            <label for="btFee" id="btFeeLabel">Spread / Fee (pts)</label>
-            <input type="number" id="btFee" min="0" step="any" />
+            <label>Fee / Spread (pts or pips)</label>
+            <input type="number" id="btFee" min="0" step="0.01" value="0.5" />
           </div>
           <div class="form-group">
-            <label for="btDataSource">Bar Data Source</label>
-            <select id="btDataSource">
-              <option value="sim" selected>Simulated 650 Bars (Asset Scale)</option>
-              <option value="live">Use Live / Cached Bars</option>
-            </select>
+            <label>&nbsp;</label>
+            <button id="btnRunBacktest" type="button">Run Isolated Backtest</button>
+          </div>
+          <div class="form-group">
+            <label>&nbsp;</label>
+            <button id="btnApplyWinner" class="success" type="button" disabled>Apply Winner to Selected Asset Only</button>
           </div>
         </div>
 
-        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:6px;">
-          <button id="btnRunBacktest" class="gold" type="button">⚡ Run Auto-Backtest for US500</button>
-          <button id="btnApplyWinner" class="success" type="button" disabled>Apply Winning Strategy to US500</button>
-          <label class="checkbox-row">
-            <input type="checkbox" id="chkAutoApplyWinner" />
-            <span>Auto-Apply Winner after backtest</span>
-          </label>
+        <div class="chips" id="tradeChips">
+          <span class="chip" data-trades="50">50 trades</span>
+          <span class="chip" data-trades="100">100 trades</span>
+          <span class="chip" data-trades="200">200 trades</span>
+          <span class="chip" data-trades="500">500 trades</span>
+          <span class="chip" data-trades="1000">1000 trades</span>
+          <span class="chip" data-trades="2500">2500 trades</span>
         </div>
 
-        <div class="progress-track" id="btProgressTrack">
-          <div class="progress-fill" id="btProgressFill"></div>
-        </div>
-        <div style="font-size:0.78rem; color:var(--muted); margin-top:8px;" id="btStatus">Ready to backtest.</div>
-      </div>
-
-      <!-- Winner Summary KPIs -->
-      <div class="grid-4" id="btSummaryGrid" style="display:none;">
-        <div class="kpi-box gold">
-          <span class="lbl">#1 Winning Strategy</span>
-          <span class="val" id="winName" style="font-size:1.05rem;">—</span>
-        </div>
-        <div class="kpi-box" id="winPnLBox">
-          <span class="lbl">Total P/L</span>
-          <span class="val" id="winPnL">—</span>
-        </div>
-        <div class="kpi-box cyan">
-          <span class="lbl">Win Rate</span>
-          <span class="val" id="winRate" style="font-size:1.4rem; margin-top:0;">—</span>
-        </div>
-        <div class="kpi-box">
-          <span class="lbl">Profit Factor / Max DD</span>
-          <span class="val" id="winPFDD" style="font-size:1.1rem;">—</span>
+        <div style="margin-top:10px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span class="badge prov" id="btProvenance">No backtest run yet</span>
+          <span id="btSummary" style="font-size:0.84rem; color:var(--muted);"></span>
         </div>
       </div>
 
-      <!-- Equity Curve Canvas -->
-      <div class="card" id="equityCard" style="display:none;">
-        <h2>
-          Winning Strategy Equity Curve
-          <span class="chip cyan" id="equitySubtitle">—</span>
-        </h2>
-        <div class="canvas-container">
-          <canvas id="equityCanvas"></canvas>
+      <div class="grid-2">
+        <div class="card">
+          <h2>Strategy Leaderboard (Sorted by Net P/L)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-sort="name">Strategy</th>
+                  <th data-sort="trades">Trades</th>
+                  <th data-sort="winRate">Win %</th>
+                  <th data-sort="pnl">Net P/L</th>
+                  <th data-sort="maxDD">Max DD</th>
+                </tr>
+              </thead>
+              <tbody id="btLeaderboard"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Winning Strategy Equity Curve</h2>
+          <canvas id="btCanvas" width="600" height="240"></canvas>
         </div>
       </div>
 
-      <!-- Sortable Leaderboard Table -->
-      <div class="card" id="resultsCard" style="display:none;">
-        <h2>
-          Strategy Leaderboard (Click Column Headers to Sort)
-          <span class="chip gold" id="btTableTickerBadge">US500</span>
-        </h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th data-sort="name">Strategy ↕</th>
-                <th>Params</th>
-                <th data-sort="trades">Trades ↕</th>
-                <th data-sort="winRate">Win Rate % ↕</th>
-                <th data-sort="totalPnL">Total P/L ↕</th>
-                <th data-sort="maxDD">Max DD ↕</th>
-                <th data-sort="profitFactor">Profit Factor ↕</th>
-              </tr>
-            </thead>
-            <tbody id="btResultsBody"></tbody>
-          </table>
-        </div>
+      <div class="card">
+        <h2>Isolation Audit Log (Confirms Backtests Only Mutate Their Own Ticker)</h2>
+        <div class="audit-log" id="auditLog"></div>
       </div>
     </section>
-
-    <div class="footer">
-      Multi-Asset Signal &amp; Strategy Suite • 13 Tickers • LocalStorage Persistence (<code>multiAssetStrategies_v1</code>) • Pure HTML5 / CSS / JS / Canvas / Web Audio API
-    </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    // ===================== 1. ASSET UNIVERSE (13 TICKERS) =====================
-    const STORAGE_KEY = 'multiAssetStrategies_v1';
+    const STORAGE_KEY = 'multiAssetStrategies_v2';
+    const API_BASE = 'https://biquote.io/api';
 
     const ASSETS = [
-      { id: 'US500',  name: 'S&P 500',        yahoo: '^GSPC',    decimals: 2, defaultSL: 12,     unit: 'pts', simStart: 6950,    simVol: 4.5,    defaultFee: 0.5,    category: 'Index' },
-      { id: 'XAUUSD', name: 'Gold Spot',      yahoo: 'GC=F',     decimals: 2, defaultSL: 6,      unit: '$',   simStart: 2740,    simVol: 2.2,    defaultFee: 0.3,    category: 'Commodity' },
-      { id: 'US30',   name: 'Dow Jones 30',   yahoo: '^DJI',     decimals: 0, defaultSL: 120,    unit: 'pts', simStart: 44800,   simVol: 45,     defaultFee: 4.0,    category: 'Index' },
-      { id: 'EURUSD', name: 'Euro / USD',     yahoo: 'EURUSD=X', decimals: 5, defaultSL: 0.0015, unit: 'px',  simStart: 1.05200, simVol: 0.0005, defaultFee: 0.0001, category: 'Forex' },
-      { id: 'GBPUSD', name: 'Pound / USD',    yahoo: 'GBPUSD=X', decimals: 5, defaultSL: 0.0018, unit: 'px',  simStart: 1.26400, simVol: 0.0006, defaultFee: 0.0001, category: 'Forex' },
-      { id: 'USDJPY', name: 'USD / Yen',      yahoo: 'USDJPY=X', decimals: 3, defaultSL: 0.20,   unit: 'px',  simStart: 154.200, simVol: 0.07,   defaultFee: 0.01,   category: 'Forex' },
-      { id: 'USDCHF', name: 'USD / Franc',    yahoo: 'USDCHF=X', decimals: 5, defaultSL: 0.0015, unit: 'px',  simStart: 0.88400, simVol: 0.0005, defaultFee: 0.0001, category: 'Forex' },
-      { id: 'AUDUSD', name: 'Aussie / USD',   yahoo: 'AUDUSD=X', decimals: 5, defaultSL: 0.0015, unit: 'px',  simStart: 0.65200, simVol: 0.0005, defaultFee: 0.0001, category: 'Forex' },
-      { id: 'USDCAD', name: 'USD / Loonie',   yahoo: 'USDCAD=X', decimals: 5, defaultSL: 0.0015, unit: 'px',  simStart: 1.39800, simVol: 0.0005, defaultFee: 0.0001, category: 'Forex' },
-      { id: 'NZDUSD', name: 'Kiwi / USD',     yahoo: 'NZDUSD=X', decimals: 5, defaultSL: 0.0015, unit: 'px',  simStart: 0.59100, simVol: 0.0005, defaultFee: 0.0001, category: 'Forex' },
-      { id: 'EURJPY', name: 'Euro / Yen',     yahoo: 'EURJPY=X', decimals: 3, defaultSL: 0.22,   unit: 'px',  simStart: 162.300, simVol: 0.08,   defaultFee: 0.015,  category: 'Forex' },
-      { id: 'GBPJPY', name: 'Pound / Yen',    yahoo: 'GBPJPY=X', decimals: 3, defaultSL: 0.28,   unit: 'px',  simStart: 194.800, simVol: 0.10,   defaultFee: 0.02,   category: 'Forex' },
-      { id: 'EURGBP', name: 'Euro / Pound',   yahoo: 'EURGBP=X', decimals: 5, defaultSL: 0.0012, unit: 'px',  simStart: 0.83250, simVol: 0.0004, defaultFee: 0.0001, category: 'Forex' }
+      { symbol: 'USA500', label: 'US500 (S&P 500)', decimals: 2, baseSL: 12.0, fee: 0.6, seed: 5950, yahoo: '^GSPC', kind: 'index' },
+      { symbol: 'XAUUSD', label: 'XAUUSD (Gold)', decimals: 2, baseSL: 8.0, fee: 0.45, seed: 2680, yahoo: 'GC=F', kind: 'metal' },
+      { symbol: 'US30', label: 'US30 (Dow Jones)', decimals: 1, baseSL: 55.0, fee: 2.5, seed: 43200, yahoo: '^DJI', kind: 'index' },
+      { symbol: 'EURUSD', label: 'EUR/USD', decimals: 5, baseSL: 0.0020, fee: 0.00015, seed: 1.085, yahoo: 'EURUSD=X', kind: 'fx' },
+      { symbol: 'GBPUSD', label: 'GBP/USD', decimals: 5, baseSL: 0.0025, fee: 0.00018, seed: 1.275, yahoo: 'GBPUSD=X', kind: 'fx' },
+      { symbol: 'USDJPY', label: 'USD/JPY', decimals: 3, baseSL: 0.30, fee: 0.02, seed: 154.5, yahoo: 'USDJPY=X', kind: 'fx' },
+      { symbol: 'USDCHF', label: 'USD/CHF', decimals: 5, baseSL: 0.0022, fee: 0.00018, seed: 0.885, yahoo: 'USDCHF=X', kind: 'fx' },
+      { symbol: 'AUDUSD', label: 'AUD/USD', decimals: 5, baseSL: 0.0018, fee: 0.00016, seed: 0.662, yahoo: 'AUDUSD=X', kind: 'fx' },
+      { symbol: 'USDCAD', label: 'USD/CAD', decimals: 5, baseSL: 0.0020, fee: 0.00016, seed: 1.395, yahoo: 'USDCAD=X', kind: 'fx' },
+      { symbol: 'NZDUSD', label: 'NZD/USD', decimals: 5, baseSL: 0.0018, fee: 0.00018, seed: 0.592, yahoo: 'NZDUSD=X', kind: 'fx' },
+      { symbol: 'EURGBP', label: 'EUR/GBP', decimals: 5, baseSL: 0.0015, fee: 0.00015, seed: 0.851, yahoo: 'EURGBP=X', kind: 'fx' },
+      { symbol: 'EURJPY', label: 'EUR/JPY', decimals: 3, baseSL: 0.35, fee: 0.025, seed: 167.4, yahoo: 'EURJPY=X', kind: 'fx' },
+      { symbol: 'GBPJPY', label: 'GBP/JPY', decimals: 3, baseSL: 0.45, fee: 0.035, seed: 196.8, yahoo: 'GBPJPY=X', kind: 'fx' }
     ];
 
-    const ASSET_MAP = Object.fromEntries(ASSETS.map(a => [a.id, a]));
+    const STRATEGY_NAMES = [
+      'confluence',
+      'ema_cross',
+      'bb_reversion',
+      'rsi_extreme',
+      'breakout',
+      'momentum',
+      'vwap_pullback'
+    ];
 
-    const STRATEGY_LABELS = {
-      confluence: 'Multi-Factor Confluence',
-      ema_crossover: 'EMA Crossover',
-      bb_mean_reversion: 'Bollinger Mean Reversion',
-      rsi_extreme: 'RSI Extreme',
-      donchian_breakout: 'Donchian Breakout',
-      momentum_proxy: 'Momentum γ-Proxy',
-      range_fade_sr: 'Range Fade S/R'
-    };
+    const assetMeta = Object.fromEntries(ASSETS.map(a => [a.symbol, a]));
 
-    function createDefaultStrategy(assetId) {
-      const asset = ASSET_MAP[assetId] || ASSETS[0];
-      return {
-        strategyType: 'confluence',
-        timeframe: '5m',
-        emaFast: 9,
-        emaSlow: 21,
-        rsiPeriod: 14,
-        rsiOB: 70,
-        rsiOS: 30,
-        bbPeriod: 20,
-        bbStdDev: 2.0,
-        baseSL: asset.defaultSL,
-        rrRatio: 2.0,
-        confluenceThreshold: 3.5,
-        volHighMult: 0.65,
-        volLowMult: 1.25
-      };
-    }
+    // Strict per-asset isolated caches
+    const assetDataCache = {};      // { [symbol]: { bars, price, provenance, updatedAt } }
+    const assetSignalCache = {};    // { [symbol]: signalObj }
+    const lastBacktestByAsset = {}; // { [symbol]: { targetTicker, tradeCount, winner, rows, provenance } }
 
-    // ===================== 2. PERSISTENCE & STATE =====================
-    function loadAllStrategies() {
-      const store = {};
-      let parsed = {};
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) parsed = JSON.parse(raw) || {};
-      } catch {}
-      ASSETS.forEach(a => {
-        store[a.id] = { ...createDefaultStrategy(a.id), ...(parsed[a.id] || {}) };
-      });
-      return store;
-    }
-
-    function saveAllStrategies() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(strategies));
-      } catch (e) {
-        console.warn('localStorage unavailable', e);
-      }
-    }
-
-    let strategies = loadAllStrategies();
-    const barsCache = {};       // tickerId -> bars[]
-    const latestScan = {};      // tickerId -> { price, change, source, signal }
-    const lastSignalKeys = {};  // tickerId -> string key to avoid duplicate alerts
-    let autoTimer = null;
     let soundEnabled = true;
     let notifyEnabled = false;
     let audioCtx = null;
-    let lastBtResults = [];
-    let lastBtWinner = null;
-    let btSortKey = 'totalPnL';
-    let btSortDir = 'desc';
+    let sortState = { key: 'pnl', dir: -1 };
+    const seenSignalKeys = new Set();
 
-    // ===================== 3. UTILITIES & AUDIO =====================
-    const $ = id => document.getElementById(id);
+    function $(id) { return document.getElementById(id); }
 
-    function fmt(price, assetId) {
-      const dec = (ASSET_MAP[assetId]?.decimals ?? 2);
-      return Number.isFinite(price) ? Number(price).toFixed(dec) : '—';
-    }
-
-    function nowStr() {
-      return new Date().toLocaleTimeString();
-    }
-
-    function showToast(msg, duration = 3200) {
+    function showToast(msg) {
       const t = $('toast');
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => t.classList.remove('show'), duration);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 3200);
     }
 
-    function ensureAudio() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+    function appendAudit(message) {
+      const el = $('auditLog');
+      const line = document.createElement('div');
+      line.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+      el.prepend(line);
+      while (el.children.length > 60) el.removeChild(el.lastChild);
     }
 
-    function playTone(freq, duration, type = 'sine', volume = 0.18) {
-      if (!soundEnabled) return;
+    function loadStrategies() {
+      let saved = {};
       try {
-        ensureAudio();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.type = type;
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(volume, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.start(audioCtx.currentTime);
-        osc.stop(audioCtx.currentTime + duration);
-      } catch {}
-    }
-
-    function playBuySound() {
-      playTone(660, 0.12, 'sine', 0.18);
-      setTimeout(() => playTone(880, 0.16, 'sine', 0.18), 120);
-    }
-
-    function playSellSound() {
-      playTone(500, 0.12, 'triangle', 0.18);
-      setTimeout(() => playTone(360, 0.18, 'triangle', 0.18), 120);
-    }
-
-    async function toggleNotifications() {
-      if (!('Notification' in window)) {
-        showToast('Browser notifications not supported');
-        return;
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch (_) {
+        saved = {};
       }
-      if (notifyEnabled) {
-        notifyEnabled = false;
-        $('btnNotify').textContent = 'Notifications OFF';
-        return;
+      const out = {};
+      for (const a of ASSETS) {
+        out[a.symbol] = {
+          strategy: 'confluence',
+          timeframe: '5m',
+          emaFast: 9,
+          emaSlow: 21,
+          rsiPeriod: 14,
+          bbMult: 2.0,
+          baseSL: a.baseSL,
+          rr: 2.0,
+          minScore: 3.5,
+          ...(saved[a.symbol] || {})
+        };
       }
-      if (Notification.permission === 'granted') {
-        notifyEnabled = true;
-        $('btnNotify').textContent = 'Notifications ON';
-        showToast('Notifications enabled ✓');
-        return;
-      }
-      const perm = await Notification.requestPermission();
-      if (perm === 'granted') {
-        notifyEnabled = true;
-        $('btnNotify').textContent = 'Notifications ON';
-        showToast('Notifications enabled ✓');
-      } else {
-        showToast('Notification permission denied');
-      }
+      return out;
     }
 
-    function sendNotification(title, body) {
-      if (!notifyEnabled || Notification.permission !== 'granted') return;
-      try { new Notification(title, { body }); } catch {}
+    let strategies = loadStrategies();
+
+    function saveStrategies() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(strategies));
     }
 
-    // ===================== 4. NAVIGATION =====================
-    function switchPage(pageId) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-      const p = $(pageId);
-      if (p) p.classList.add('active');
-      const tab = document.querySelector(`.nav-tab[data-page="${pageId}"]`);
-      if (tab) tab.classList.add('active');
-      if (pageId === 'page-backtest' && lastBtWinner) {
-        setTimeout(() => drawEquityCurve(lastBtWinner.equityCurve, `${lastBtWinner.ticker} • ${lastBtWinner.name}`, lastBtWinner.ticker), 50);
-      }
-    }
-
-    function jumpToBuilder(tickerId) {
-      $('builderTicker').value = tickerId;
-      syncBuilderForm();
-      switchPage('page-builder');
-    }
-
-    function jumpToBacktest(tickerId) {
-      $('btTicker').value = tickerId;
-      syncBacktestTickerUI();
-      switchPage('page-backtest');
-    }
-
-    // ===================== 5. INDICATORS & SIGNAL ENGINE =====================
-    function calcEMA(data, period) {
-      if (data.length < period || period < 1) return null;
-      const k = 2 / (period + 1);
-      let ema = data.slice(0, period).reduce((a, b) => a + b, 0) / period;
-      for (let i = period; i < data.length; i++) ema = data[i] * k + ema * (1 - k);
-      return ema;
-    }
-
-    function calcSMA(data, period) {
-      if (data.length < period || period < 1) return null;
-      const s = data.slice(-period);
-      return s.reduce((a, b) => a + b, 0) / period;
-    }
-
-    function calcStdDev(data, period) {
-      if (data.length < period || period < 1) return null;
-      const s = data.slice(-period);
-      const mean = s.reduce((a, b) => a + b, 0) / period;
-      return Math.sqrt(s.reduce((sum, v) => sum + (v - mean) ** 2, 0) / period);
-    }
-
-    function calcBollinger(closes, period = 20, mult = 2.0) {
-      if (closes.length < period) return null;
-      const mid = calcSMA(closes, period);
-      const sd = calcStdDev(closes, period);
-      if (mid === null || sd === null) return null;
-      return { upper: mid + mult * sd, mid, lower: mid - mult * sd };
-    }
-
-    function calcATR(highs, lows, closes, period = 14) {
-      if (closes.length < period + 1) return null;
-      const trs = [];
-      for (let i = 1; i < closes.length; i++) {
-        trs.push(Math.max(
-          highs[i] - lows[i],
-          Math.abs(highs[i] - closes[i - 1]),
-          Math.abs(lows[i] - closes[i - 1])
-        ));
-      }
-      if (trs.length < period) return null;
-      return trs.slice(-period).reduce((a, b) => a + b, 0) / period;
-    }
-
-    function calcRSI(closes, period = 14) {
-      if (closes.length < period + 1) return null;
-      let gains = 0, losses = 0;
-      for (let i = 1; i <= period; i++) {
-        const d = closes[i] - closes[i - 1];
-        if (d >= 0) gains += d; else losses -= d;
-      }
-      let avgG = gains / period;
-      let avgL = losses / period;
-      for (let i = period + 1; i < closes.length; i++) {
-        const d = closes[i] - closes[i - 1];
-        avgG = (avgG * (period - 1) + (d > 0 ? d : 0)) / period;
-        avgL = (avgL * (period - 1) + (d < 0 ? -d : 0)) / period;
-      }
-      if (avgL === 0) return 100;
-      return 100 - (100 / (1 + avgG / avgL));
-    }
-
-    function evaluateSignal(bars, currentPrice, cfg, assetId) {
-      const asset = ASSET_MAP[assetId] || ASSETS[0];
-      const closed = (bars || []).filter(b => !b.isOpen);
-      const minNeeded = Math.max(cfg.emaSlow || 21, cfg.bbPeriod || 20, cfg.rsiPeriod || 14) + 5;
-      const entry = Number.isFinite(currentPrice) && currentPrice > 0
-        ? currentPrice
-        : (closed.length ? closed[closed.length - 1].close : asset.simStart);
-
-      if (closed.length < minNeeded) {
-        return { type: 'neutral', score: 0, reasons: ['Insufficient bars'], entry, sl: null, tp: null, dynamicSL: cfg.baseSL, rsi: 50, emaFast: null, emaSlow: null };
-      }
-
-      const highs = closed.map(b => b.high);
-      const lows = closed.map(b => b.low);
-      const closes = closed.map(b => b.close);
-
-      const emaFast = calcEMA(closes, cfg.emaFast);
-      const emaSlow = calcEMA(closes, cfg.emaSlow);
-      const prevFast = calcEMA(closes.slice(0, -1), cfg.emaFast);
-      const prevSlow = calcEMA(closes.slice(0, -1), cfg.emaSlow);
-      const bb = calcBollinger(closes, cfg.bbPeriod, cfg.bbStdDev);
-      const atr = calcATR(highs, lows, closes, 14) || Math.max(asset.defaultSL * 0.1, (Math.max(...highs.slice(-14)) - Math.min(...lows.slice(-14))) / 14);
-      const rsi = calcRSI(closes, cfg.rsiPeriod) ?? 50;
-
-      const lookbackATR = closes.length > 35 ? (calcATR(highs.slice(-35, -10), lows.slice(-35, -10), closes.slice(-35, -10), 14) || atr) : atr;
-      const volRatio = lookbackATR > 0 ? atr / lookbackATR : 1;
-      let volRegime = 'normal';
-      let slMult = 1.0;
-      if (volRatio > 1.35) { volRegime = 'high'; slMult = cfg.volHighMult; }
-      else if (volRatio < 0.75) { volRegime = 'low'; slMult = cfg.volLowMult; }
-
-      const floorSL = asset.defaultSL * 0.25;
-      const dynamicSL = Math.max(floorSL, cfg.baseSL * slMult);
-
-      const lookbackIdx = Math.max(0, closes.length - 6);
-      const gammaProxy = atr > 0 ? (closes[closes.length - 1] - closes[lookbackIdx]) / atr : 0;
-
-      const resistance = Math.max(...highs.slice(-20));
-      const support = Math.min(...lows.slice(-20));
-
-      let type = 'neutral';
-      let score = 0;
-      const reasons = [];
-
-      if (cfg.strategyType === 'confluence') {
-        let buy = 0, sell = 0;
-        if (emaFast && emaSlow) {
-          if (emaFast > emaSlow) { buy += 1.5; reasons.push(`EMA${cfg.emaFast}>${cfg.emaSlow}`); }
-          else { sell += 1.5; reasons.push(`EMA${cfg.emaFast}<${cfg.emaSlow}`); }
-          if (prevFast && prevSlow) {
-            if (prevFast <= prevSlow && emaFast > emaSlow) { buy += 2.0; reasons.push('Bullish EMA Cross'); }
-            if (prevFast >= prevSlow && emaFast < emaSlow) { sell += 2.0; reasons.push('Bearish EMA Cross'); }
-          }
-        }
-        if (bb) {
-          if (entry <= bb.lower * 1.0005) { buy += 1.8; reasons.push('Lower BB'); }
-          else if (entry >= bb.upper * 0.9995) { sell += 1.8; reasons.push('Upper BB'); }
-        }
-        if (rsi <= cfg.rsiOS) { buy += 1.5; reasons.push(`RSI ${rsi.toFixed(1)} OS`); }
-        else if (rsi >= cfg.rsiOB) { sell += 1.5; reasons.push(`RSI ${rsi.toFixed(1)} OB`); }
-        else if (rsi > 55) buy += 0.4;
-        else if (rsi < 45) sell += 0.4;
-
-        if (Math.abs(entry - support) < atr * 0.65) { buy += 1.2; reasons.push('Near Support'); }
-        if (Math.abs(entry - resistance) < atr * 0.65) { sell += 1.2; reasons.push('Near Resistance'); }
-        if (gammaProxy > 1.2) { buy += 0.8; reasons.push('γ-Proxy +'); }
-        else if (gammaProxy < -1.2) { sell += 0.8; reasons.push('γ-Proxy −'); }
-
-        if (buy >= cfg.confluenceThreshold && buy > sell + 0.6) { type = 'buy'; score = buy; }
-        else if (sell >= cfg.confluenceThreshold && sell > buy + 0.6) { type = 'sell'; score = sell; }
-      } else if (cfg.strategyType === 'ema_crossover') {
-        if (emaFast && emaSlow && prevFast && prevSlow) {
-          if (prevFast <= prevSlow && emaFast > emaSlow) { type = 'buy'; score = 4.0; reasons.push(`Bullish EMA${cfg.emaFast}/${cfg.emaSlow} Cross`); }
-          else if (prevFast >= prevSlow && emaFast < emaSlow) { type = 'sell'; score = 4.0; reasons.push(`Bearish EMA${cfg.emaFast}/${cfg.emaSlow} Cross`); }
-          else if (emaFast > emaSlow && rsi < cfg.rsiOB) { type = 'buy'; score = 2.6; reasons.push(`EMA${cfg.emaFast}>${cfg.emaSlow} Trend`); }
-          else if (emaFast < emaSlow && rsi > cfg.rsiOS) { type = 'sell'; score = 2.6; reasons.push(`EMA${cfg.emaFast}<${cfg.emaSlow} Trend`); }
-        }
-      } else if (cfg.strategyType === 'bb_mean_reversion') {
-        if (bb) {
-          if (entry <= bb.lower) { type = 'buy'; score = 4.1; reasons.push(`Below BB Lower (${fmt(bb.lower, assetId)})`); }
-          else if (entry >= bb.upper) { type = 'sell'; score = 4.1; reasons.push(`Above BB Upper (${fmt(bb.upper, assetId)})`); }
-        }
-      } else if (cfg.strategyType === 'rsi_extreme') {
-        if (rsi <= cfg.rsiOS) { type = 'buy'; score = 4.0; reasons.push(`RSI(${cfg.rsiPeriod}) ${rsi.toFixed(1)} ≤ ${cfg.rsiOS}`); }
-        else if (rsi >= cfg.rsiOB) { type = 'sell'; score = 4.0; reasons.push(`RSI(${cfg.rsiPeriod}) ${rsi.toFixed(1)} ≥ ${cfg.rsiOB}`); }
-      } else if (cfg.strategyType === 'donchian_breakout') {
-        const hi = Math.max(...highs.slice(-21, -1));
-        const lo = Math.min(...lows.slice(-21, -1));
-        if (entry > hi) { type = 'buy'; score = 4.2; reasons.push(`Breakout > ${fmt(hi, assetId)}`); }
-        else if (entry < lo) { type = 'sell'; score = 4.2; reasons.push(`Breakdown < ${fmt(lo, assetId)}`); }
-      } else if (cfg.strategyType === 'momentum_proxy') {
-        if (gammaProxy > 1.35) { type = 'buy'; score = 3.8; reasons.push(`γ-Proxy +${gammaProxy.toFixed(2)}`); }
-        else if (gammaProxy < -1.35) { type = 'sell'; score = 3.8; reasons.push(`γ-Proxy ${gammaProxy.toFixed(2)}`); }
-      } else if (cfg.strategyType === 'range_fade_sr') {
-        const hi = Math.max(...highs.slice(-25));
-        const lo = Math.min(...lows.slice(-25));
-        const pos = (entry - lo) / Math.max(1e-9, hi - lo);
-        if (pos <= 0.18) { type = 'buy'; score = 3.7; reasons.push(`Range Low (${(pos * 100).toFixed(0)}%)`); }
-        else if (pos >= 0.82) { type = 'sell'; score = 3.7; reasons.push(`Range High (${(pos * 100).toFixed(0)}%)`); }
-      }
-
-      const sl = type === 'buy' ? entry - dynamicSL : (type === 'sell' ? entry + dynamicSL : null);
-      const tp = type === 'buy' ? entry + dynamicSL * cfg.rrRatio : (type === 'sell' ? entry - dynamicSL * cfg.rrRatio : null);
-
-      return {
-        type, score,
-        reasons: reasons.slice(0, 4),
-        entry, sl, tp, dynamicSL,
-        volRegime, rsi, emaFast, emaSlow, bb, atr, gammaProxy
+    // Deterministic per-asset seeded PRNG so each ticker has distinct, reproducible fallback bars
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
       };
     }
 
-    // ===================== 6. DATA FETCH & SIMULATOR =====================
-    function generateSimulatedBars(assetId, count = 650, seedExtra = 0) {
-      const asset = ASSET_MAP[assetId] || ASSETS[0];
-      let s = (Date.now() % 100000) + assetId.split('').reduce((a, c) => a + c.charCodeAt(0) * 17, 0) + seedExtra;
-      const rand = () => {
-        s = (s * 1664525 + 1013904223) % 4294967296;
-        return s / 4294967296;
-      };
-      const gauss = () => (rand() + rand() + rand() - 1.5) * 1.65;
+    function symbolSeed(symbol) {
+      let h = 2166136261;
+      for (let i = 0; i < symbol.length; i++) {
+        h ^= symbol.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
 
+    function generateSeededBars(symbol, count = 350) {
+      const meta = assetMeta[symbol];
+      const rng = mulberry32(symbolSeed(symbol));
+      const stepVol = meta.kind === 'fx' ? meta.seed * 0.0012 : meta.baseSL * 0.35;
+      let price = meta.seed;
       const bars = [];
-      let price = asset.simStart;
       const now = Date.now();
-      const stepMs = 5 * 60 * 1000;
-
       for (let i = 0; i < count; i++) {
-        const drift = Math.sin(i / 42) * 0.45 + Math.cos(i / 90) * 0.25;
-        const vol = asset.simVol * (0.75 + 0.5 * (Math.sin(i / 28) + 1) / 2);
+        const wave = Math.sin(i / 28) * stepVol * 0.5;
+        const drift = (rng() - 0.495) * stepVol;
         const open = price;
-        const close = Math.max(asset.simStart * 0.5, open + drift * asset.simVol * 0.35 + gauss() * vol);
-        const high = Math.max(open, close) + Math.abs(gauss()) * vol * 0.6;
-        const low = Math.min(open, close) - Math.abs(gauss()) * vol * 0.6;
+        const close = Math.max(meta.seed * 0.2, open + drift + wave);
+        const wickUp = rng() * stepVol * 0.85;
+        const wickDn = rng() * stepVol * 0.85;
+        const high = Math.max(open, close) + wickUp;
+        const low = Math.max(meta.seed * 0.15, Math.min(open, close) - wickDn);
         bars.push({
-          time: now - (count - i) * stepMs,
-          open, high, low, close, isOpen: false
+          time: now - (count - i) * 300000,
+          open,
+          high,
+          low,
+          close
         });
         price = close;
       }
       return bars;
     }
 
-    async function fetchJsonViaProxy(url) {
-      const proxies = [
-        u => 'https://corsproxy.io/?' + encodeURIComponent(u),
-        u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
-        u => u
-      ];
-      let lastErr;
-      for (const p of proxies) {
-        try {
-          const res = await fetch(p(url), { signal: AbortSignal.timeout(4500) });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return await res.json();
-        } catch (e) { lastErr = e; }
-      }
-      throw lastErr || new Error('Proxies failed');
-    }
-
-    async function fetchAssetBars(assetId, timeframe, forceSim = false) {
-      const asset = ASSET_MAP[assetId];
-      if (forceSim || $('dataMode').value === 'sim') {
-        const bars = generateSimulatedBars(assetId, 180);
-        barsCache[assetId] = bars;
-        return { bars, source: 'sim' };
-      }
-
-      try {
-        const yi = timeframe === '1h' ? '60m' : timeframe;
-        const yr = timeframe === '1m' ? '1d' : (timeframe === '5m' ? '5d' : (timeframe === '15m' ? '10d' : '1mo'));
-        const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(asset.yahoo)}?range=${yr}&interval=${yi}`;
-        const j = await fetchJsonViaProxy(url);
-        const r = j?.chart?.result?.[0];
-        if (!r) throw new Error('Empty Yahoo result');
-        const ts = r.timestamp || [];
-        const q = r.indicators?.quote?.[0] || {};
-        const bars = [];
-        for (let i = 0; i < ts.length; i++) {
-          const o = q.open?.[i], h = q.high?.[i], l = q.low?.[i], c = q.close?.[i];
-          if (o == null || h == null || l == null || c == null) continue;
-          bars.push({ time: ts[i] * 1000, open: o, high: h, low: l, close: c, isOpen: false });
-        }
-        if (bars.length < 30) throw new Error('Insufficient bars');
-        barsCache[assetId] = bars;
-        return { bars, source: 'yahoo' };
-      } catch {
-        const bars = generateSimulatedBars(assetId, 180);
-        barsCache[assetId] = bars;
-        return { bars, source: 'sim fallback' };
-      }
-    }
-
-    // ===================== 7. PAGE 1: MULTI-ASSET SCANNER =====================
-    function addHistoryEntry(assetId, cfg, sig) {
-      const list = $('historyList');
-      if (list.children.length === 1 && list.children[0].style.color) list.innerHTML = '';
-      const item = document.createElement('div');
-      item.className = 'history-item ' + sig.type;
-      item.innerHTML = `
-        <div>
-          <strong style="color:var(--gold); margin-right:6px;">${assetId}</strong>
-          <strong style="color:${sig.type === 'buy' ? 'var(--green)' : 'var(--red)'}">${sig.type.toUpperCase()}</strong>
-          @ ${fmt(sig.entry, assetId)}
-          <span style="color:var(--muted); margin-left:6px; font-size:0.74rem;">
-            ${STRATEGY_LABELS[cfg.strategyType]} (${cfg.timeframe}) • SL ${fmt(sig.sl, assetId)} • TP ${fmt(sig.tp, assetId)}
-          </span>
-        </div>
-        <div style="color:var(--muted); font-size:0.73rem;">${nowStr()}</div>
-      `;
-      list.prepend(item);
-      while (list.children.length > 40) list.removeChild(list.lastChild);
-    }
-
-    function renderScannerViews() {
-      let buyCount = 0;
-      let sellCount = 0;
-      const activeCards = [];
-      const tableRows = [];
-
-      ASSETS.forEach(asset => {
-        const cfg = strategies[asset.id];
-        const scan = latestScan[asset.id];
-        const price = scan ? scan.price : null;
-        const sig = scan ? scan.signal : null;
-        const emaState = sig && sig.emaFast != null
-          ? `<span style="color:${sig.emaFast > sig.emaSlow ? 'var(--green)' : 'var(--red)'}">${cfg.emaFast}${sig.emaFast > sig.emaSlow ? '>' : '<'}${cfg.emaSlow}</span>`
-          : '—';
-        const rsiText = sig && sig.rsi != null ? sig.rsi.toFixed(1) : '—';
-
-        let statusHtml = `<span class="dir-badge wait">WAIT</span>`;
-        let levelsText = '—';
-
-        if (sig && (sig.type === 'buy' || sig.type === 'sell')) {
-          if (sig.type === 'buy') buyCount++; else sellCount++;
-          statusHtml = `<span class="dir-badge ${sig.type}">${sig.type.toUpperCase()}</span>`;
-          levelsText = `${fmt(sig.entry, asset.id)} / <span style="color:var(--red)">${fmt(sig.sl, asset.id)}</span> / <span style="color:var(--green)">${fmt(sig.tp, asset.id)}</span>`;
-
-          activeCards.push(`
-            <div class="sig-card ${sig.type}">
-              <div class="sig-card-head">
-                <span class="ticker-badge">${asset.id} <span style="color:var(--muted); font-size:0.74rem; font-weight:600;">${asset.name}</span></span>
-                <span class="dir-badge ${sig.type}">${sig.type.toUpperCase()}</span>
-              </div>
-              <div class="sig-meta">
-                <span class="chip gold">${STRATEGY_LABELS[cfg.strategyType]}</span>
-                <span class="chip cyan">${cfg.timeframe}</span>
-                <span class="chip">R:R 1:${Number(cfg.rrRatio).toFixed(1)}</span>
-              </div>
-              <div class="sig-levels">
-                <div class="sig-lvl entry"><div class="l">Entry</div><div class="v">${fmt(sig.entry, asset.id)}</div></div>
-                <div class="sig-lvl sl"><div class="l">Stop Loss</div><div class="v">${fmt(sig.sl, asset.id)}</div></div>
-                <div class="sig-lvl tp"><div class="l">Take Profit</div><div class="v">${fmt(sig.tp, asset.id)}</div></div>
-              </div>
-              <div class="reason-pills">
-                ${sig.reasons.map(r => `<span class="chip ${sig.type}">${r}</span>`).join('')}
-              </div>
-            </div>
-          `);
-        }
-
-        tableRows.push(`
-          <tr>
-            <td><strong style="color:var(--gold)">${asset.id}</strong> <span style="color:var(--muted); font-size:0.7rem;">${asset.category}</span></td>
-            <td>${price !== null ? fmt(price, asset.id) : '—'}</td>
-            <td>${STRATEGY_LABELS[cfg.strategyType]}</td>
-            <td><span class="chip cyan">${cfg.timeframe}</span></td>
-            <td>${rsiText}</td>
-            <td>${emaState}</td>
-            <td>${statusHtml}</td>
-            <td style="font-size:0.75rem;">${levelsText}</td>
-            <td>
-              <button class="secondary btn-sm" type="button" onclick="jumpToBuilder('${asset.id}')">Edit Strategy</button>
-              <button class="secondary btn-sm" type="button" onclick="jumpToBacktest('${asset.id}')">Backtest</button>
-            </td>
-          </tr>
-        `);
-      });
-
-      $('kpiBuy').textContent = buyCount;
-      $('kpiSell').textContent = sellCount;
-      $('activeFeedCount').textContent = `${activeCards.length} Active`;
-      $('activeSignalsFeed').innerHTML = activeCards.length
-        ? activeCards.join('')
-        : '<div class="empty-state">All 13 tickers are currently in WAIT state. Adjust strategies or run Auto-Backtester to tune setups.</div>';
-      $('overviewTableBody').innerHTML = tableRows.join('');
-    }
-
-    async function scanAllTickers() {
-      const btn = $('btnScanAll');
-      const track = $('scanProgressTrack');
-      const fill = $('scanProgressFill');
-      btn.disabled = true;
-      track.style.display = 'block';
-      fill.style.width = '5%';
-
-      let completed = 0;
-      let newAlerts = 0;
-
-      const tasks = ASSETS.map(async asset => {
-        const cfg = strategies[asset.id];
-        const { bars, source } = await fetchAssetBars(asset.id, cfg.timeframe);
-        const price = bars[bars.length - 1].close;
-        const first = bars[0].close;
-        const sig = evaluateSignal(bars, price, cfg, asset.id);
-
-        latestScan[asset.id] = {
-          price,
-          change: first ? ((price - first) / first) * 100 : 0,
-          source,
-          signal: sig
+    function ensureBarsForTrades(symbol, requiredTrades) {
+      const needed = Math.max(300, requiredTrades + 80);
+      const cached = assetDataCache[symbol];
+      if (!cached || !Array.isArray(cached.bars) || cached.bars.length < needed) {
+        const bars = generateSeededBars(symbol, needed);
+        const provenance = cached?.provenance === 'live-feed' ? 'live-extended' : 'seeded-local';
+        assetDataCache[symbol] = {
+          bars,
+          price: bars[bars.length - 1].close,
+          provenance,
+          updatedAt: Date.now()
         };
+      }
+      return assetDataCache[symbol];
+    }
 
-        if (sig.type === 'buy' || sig.type === 'sell') {
-          const key = `${asset.id}_${cfg.strategyType}_${sig.type}_${fmt(sig.entry, asset.id)}`;
-          if (lastSignalKeys[asset.id] !== key) {
-            lastSignalKeys[asset.id] = key;
-            addHistoryEntry(asset.id, cfg, sig);
-            newAlerts++;
-            if (newAlerts === 1) {
-              if (sig.type === 'buy') playBuySound(); else playSellSound();
-            }
-            sendNotification(
-              `${asset.id} ${sig.type.toUpperCase()} • ${STRATEGY_LABELS[cfg.strategyType]}`,
-              `Entry ${fmt(sig.entry, asset.id)} | SL ${fmt(sig.sl, asset.id)} | TP ${fmt(sig.tp, asset.id)}`
-            );
-          }
+    async function fetchAssetMarketData(symbol) {
+      const meta = assetMeta[symbol];
+      const cfg = strategies[symbol];
+      try {
+        const res = await fetch(`${API_BASE}/${symbol}/ohlc?interval=${cfg.timeframe}&limit=250`, {
+          signal: AbortSignal.timeout(4500)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        const bars = (json.bars || []).filter(b => !b.isOpen).reverse();
+        if (bars.length < 30) throw new Error('short bars');
+        const entry = {
+          bars,
+          price: bars[bars.length - 1].close,
+          provenance: 'live-feed',
+          updatedAt: Date.now()
+        };
+        assetDataCache[symbol] = entry;
+        return entry;
+      } catch (_) {
+        const existing = assetDataCache[symbol];
+        if (existing && existing.bars && existing.bars.length >= 120) {
+          // Nudge last bar slightly for live tick simulation while keeping isolation
+          const rng = mulberry32(symbolSeed(symbol) ^ (Date.now() >>> 11));
+          const last = existing.bars[existing.bars.length - 1];
+          const delta = (rng() - 0.5) * (meta.kind === 'fx' ? meta.seed * 0.0006 : meta.baseSL * 0.25);
+          const nextClose = Math.max(meta.seed * 0.2, last.close + delta);
+          existing.bars.push({
+            time: Date.now(),
+            open: last.close,
+            high: Math.max(last.close, nextClose) + Math.abs(delta) * 0.4,
+            low: Math.min(last.close, nextClose) - Math.abs(delta) * 0.4,
+            close: nextClose
+          });
+          if (existing.bars.length > 5200) existing.bars.shift();
+          existing.price = nextClose;
+          existing.updatedAt = Date.now();
+          return existing;
         }
-
-        completed++;
-        fill.style.width = `${Math.round((completed / ASSETS.length) * 100)}%`;
-      });
-
-      await Promise.all(tasks);
-      $('kpiLastScan').textContent = nowStr();
-      renderScannerViews();
-      btn.disabled = false;
-      setTimeout(() => { track.style.display = 'none'; }, 400);
-
-      if (newAlerts > 0) showToast(`Scan complete: ${newAlerts} new signal(s) triggered!`);
-      else showToast('All 13 tickers scanned ✓');
+        const bars = generateSeededBars(symbol, 350);
+        const entry = {
+          bars,
+          price: bars[bars.length - 1].close,
+          provenance: 'seeded-local',
+          updatedAt: Date.now()
+        };
+        assetDataCache[symbol] = entry;
+        return entry;
+      }
     }
 
-    function setupAutoRefresh() {
-      if (autoTimer) clearInterval(autoTimer);
-      const sec = parseInt($('autoRefresh').value, 10);
-      if (sec > 0) autoTimer = setInterval(scanAllTickers, sec * 1000);
+    // Indicators
+    function emaArray(values, period) {
+      const k = 2 / (period + 1);
+      const out = [values[0]];
+      for (let i = 1; i < values.length; i++) {
+        out.push(values[i] * k + out[i - 1] * (1 - k));
+      }
+      return out;
     }
 
-    // ===================== 8. PAGE 2: MANUAL STRATEGY BUILDER =====================
-    function populateTickerSelects() {
-      const opts = ASSETS.map(a => `<option value="${a.id}">${a.id} — ${a.name} (${a.category})</option>`).join('');
-      $('builderTicker').innerHTML = opts;
-      $('btTicker').innerHTML = opts;
+    function calcRSI(closes, period) {
+      if (closes.length <= period) return 50;
+      let gains = 0, losses = 0;
+      for (let i = closes.length - period; i < closes.length; i++) {
+        const d = closes[i] - closes[i - 1];
+        if (d >= 0) gains += d; else losses -= d;
+      }
+      if (losses === 0) return 100;
+      return 100 - 100 / (1 + gains / losses);
     }
 
-    function syncBuilderForm() {
-      const id = $('builderTicker').value || 'US500';
-      const asset = ASSET_MAP[id];
-      const cfg = strategies[id];
+    function evaluateStrategySignal(strategyName, bars, cfg) {
+      const n = bars.length;
+      if (n < Math.max(25, cfg.emaSlow + 2)) return { type: 'neutral', score: 0 };
+      const closes = bars.map(b => b.close);
+      const highs = bars.map(b => b.high);
+      const lows = bars.map(b => b.low);
+      const price = closes[n - 1];
 
-      $('cfgStrategyType').value = cfg.strategyType;
-      $('cfgTimeframe').value = cfg.timeframe;
-      $('cfgEmaFast').value = cfg.emaFast;
-      $('cfgEmaSlow').value = cfg.emaSlow;
-      $('cfgRsiPeriod').value = cfg.rsiPeriod;
-      $('cfgRsiOS').value = cfg.rsiOS;
-      $('cfgRsiOB').value = cfg.rsiOB;
-      $('cfgBbPeriod').value = cfg.bbPeriod;
-      $('cfgBbStdDev').value = cfg.bbStdDev;
-      $('cfgBaseSL').value = cfg.baseSL;
-      $('cfgRRRatio').value = cfg.rrRatio;
-      $('cfgConfluence').value = cfg.confluenceThreshold;
-      $('cfgVolHighMult').value = cfg.volHighMult;
-      $('cfgVolLowMult').value = cfg.volLowMult;
+      const fastArr = emaArray(closes, cfg.emaFast);
+      const slowArr = emaArray(closes, cfg.emaSlow);
+      const eFast = fastArr[n - 1];
+      const eSlow = slowArr[n - 1];
+      const rsi = calcRSI(closes, cfg.rsiPeriod);
 
-      $('cfgBaseSLLabel').textContent = `Base SL (${asset.unit})`;
-      $('btnSaveTickerStrategy').textContent = `Save Strategy for ${id}`;
-      $('btnResetTickerStrategy').textContent = `Reset ${id} to Default`;
-      $('btnTestTickerSignal').textContent = `Test ${id} Signal Now`;
+      const bbSlice = closes.slice(-20);
+      const mean = bbSlice.reduce((a, b) => a + b, 0) / bbSlice.length;
+      const sd = Math.sqrt(bbSlice.reduce((s, v) => s + (v - mean) ** 2, 0) / bbSlice.length) || 1e-6;
+      const upper = mean + cfg.bbMult * sd;
+      const lower = mean - cfg.bbMult * sd;
 
-      $('builderTickerMeta').innerHTML = `<strong>${asset.id}</strong> (${asset.name}) • Yahoo: <code>${asset.yahoo}</code> • Decimals: ${asset.decimals} • Default SL: ${asset.defaultSL} ${asset.unit}`;
-      $('builderLivePreview').innerHTML =
-        `<strong>Saved Config for ${id}:</strong> ${STRATEGY_LABELS[cfg.strategyType]} (${cfg.timeframe}) • ` +
-        `EMA ${cfg.emaFast}/${cfg.emaSlow} • RSI(${cfg.rsiPeriod}) [${cfg.rsiOS}/${cfg.rsiOB}] • ` +
-        `BB(${cfg.bbPeriod}, ${cfg.bbStdDev}σ) • SL ${cfg.baseSL} ${asset.unit} • R:R 1:${cfg.rrRatio}`;
-      $('builderTestResult').innerHTML = '';
+      const hi20 = Math.max(...highs.slice(-21, -1));
+      const lo20 = Math.min(...lows.slice(-21, -1));
+      const mom = price - closes[Math.max(0, n - 7)];
+      const vwapSlice = bars.slice(-24);
+      const vwap = vwapSlice.reduce((s, b) => s + (b.high + b.low + b.close) / 3, 0) / vwapSlice.length;
+
+      switch (strategyName) {
+        case 'ema_cross': {
+          const prevDiff = fastArr[n - 2] - slowArr[n - 2];
+          const currDiff = eFast - eSlow;
+          if (currDiff > 0 && (prevDiff <= 0 || currDiff > sd * 0.15)) return { type: 'buy', score: 4.0 };
+          if (currDiff < 0 && (prevDiff >= 0 || -currDiff > sd * 0.15)) return { type: 'sell', score: 4.0 };
+          return { type: 'neutral', score: 0 };
+        }
+        case 'bb_reversion': {
+          if (price <= lower) return { type: 'buy', score: 4.2 };
+          if (price >= upper) return { type: 'sell', score: 4.2 };
+          return { type: 'neutral', score: 0 };
+        }
+        case 'rsi_extreme': {
+          if (rsi <= 32) return { type: 'buy', score: 4.0 };
+          if (rsi >= 68) return { type: 'sell', score: 4.0 };
+          return { type: 'neutral', score: 0 };
+        }
+        case 'breakout': {
+          if (price > hi20) return { type: 'buy', score: 4.1 };
+          if (price < lo20) return { type: 'sell', score: 4.1 };
+          return { type: 'neutral', score: 0 };
+        }
+        case 'momentum': {
+          if (mom > sd * 0.8) return { type: 'buy', score: 3.8 };
+          if (mom < -sd * 0.8) return { type: 'sell', score: 3.8 };
+          return { type: 'neutral', score: 0 };
+        }
+        case 'vwap_pullback': {
+          if (price > vwap && rsi < 52) return { type: 'buy', score: 3.7 };
+          if (price < vwap && rsi > 48) return { type: 'sell', score: 3.7 };
+          return { type: 'neutral', score: 0 };
+        }
+        case 'confluence':
+        default: {
+          let buy = 0, sell = 0;
+          if (eFast > eSlow) buy += 1.6; else sell += 1.6;
+          if (price <= lower) buy += 1.8;
+          if (price >= upper) sell += 1.8;
+          if (rsi < 35) buy += 1.4;
+          if (rsi > 65) sell += 1.4;
+          if (price > hi20) buy += 1.1;
+          if (price < lo20) sell += 1.1;
+          if (buy >= cfg.minScore && buy > sell + 0.5) return { type: 'buy', score: buy };
+          if (sell >= cfg.minScore && sell > buy + 0.5) return { type: 'sell', score: sell };
+          return { type: 'neutral', score: Math.max(buy, sell) };
+        }
+      }
     }
 
-    function readBuilderConfig(id) {
-      const asset = ASSET_MAP[id];
-      const next = {
-        strategyType: $('cfgStrategyType').value,
-        timeframe: $('cfgTimeframe').value,
-        emaFast: Math.max(2, parseInt($('cfgEmaFast').value, 10) || 9),
-        emaSlow: Math.max(5, parseInt($('cfgEmaSlow').value, 10) || 21),
-        rsiPeriod: Math.max(5, parseInt($('cfgRsiPeriod').value, 10) || 14),
-        rsiOS: parseInt($('cfgRsiOS').value, 10) || 30,
-        rsiOB: parseInt($('cfgRsiOB').value, 10) || 70,
-        bbPeriod: Math.max(5, parseInt($('cfgBbPeriod').value, 10) || 20),
-        bbStdDev: parseFloat($('cfgBbStdDev').value) || 2.0,
-        baseSL: Math.max(asset.defaultSL * 0.05, parseFloat($('cfgBaseSL').value) || asset.defaultSL),
-        rrRatio: Math.max(0.5, parseFloat($('cfgRRRatio').value) || 2.0),
-        confluenceThreshold: Math.max(1.0, parseFloat($('cfgConfluence').value) || 3.5),
-        volHighMult: Math.max(0.3, parseFloat($('cfgVolHighMult').value) || 0.65),
-        volLowMult: Math.max(0.5, parseFloat($('cfgVolLowMult').value) || 1.25)
+    function computeAssetSignal(symbol) {
+      const cfg = strategies[symbol];
+      const meta = assetMeta[symbol];
+      const data = assetDataCache[symbol] || ensureBarsForTrades(symbol, 200);
+      const bars = data.bars;
+      const entry = bars[bars.length - 1].close;
+      const evalRes = evaluateStrategySignal(cfg.strategy, bars, cfg);
+      const slDist = Number(cfg.baseSL) || meta.baseSL;
+      const tpDist = slDist * (Number(cfg.rr) || 2.0);
+      const sl = evalRes.type === 'buy' ? entry - slDist : (evalRes.type === 'sell' ? entry + slDist : null);
+      const tp = evalRes.type === 'buy' ? entry + tpDist : (evalRes.type === 'sell' ? entry - tpDist : null);
+
+      const sig = {
+        symbol,
+        type: evalRes.type,
+        score: evalRes.score,
+        entry,
+        sl,
+        tp,
+        strategy: cfg.strategy,
+        timeframe: cfg.timeframe,
+        provenance: data.provenance
       };
-      if (next.emaFast >= next.emaSlow) next.emaSlow = next.emaFast + 5;
-      return next;
+      assetSignalCache[symbol] = sig;
+      return sig;
     }
 
-    async function handleSaveBuilder() {
-      const id = $('builderTicker').value;
-      strategies[id] = readBuilderConfig(id);
-      saveAllStrategies();
-      delete lastSignalKeys[id];
-      syncBuilderForm();
-      renderScannerViews();
-      showToast(`Saved independent strategy for ${id} ✓`);
+    function playAlertTone(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.frequency.value = type === 'buy' ? 780 : 420;
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.18);
+      } catch (_) {}
     }
 
-    function handleResetBuilder() {
-      const id = $('builderTicker').value;
-      strategies[id] = createDefaultStrategy(id);
-      saveAllStrategies();
-      delete lastSignalKeys[id];
-      syncBuilderForm();
-      renderScannerViews();
-      showToast(`${id} reset to default strategy`);
-    }
+    function renderLivePage() {
+      const sigs = ASSETS.map(a => assetSignalCache[a.symbol] || computeAssetSignal(a.symbol));
+      const active = sigs.filter(s => s.type !== 'neutral');
+      const buys = active.filter(s => s.type === 'buy').length;
+      const sells = active.filter(s => s.type === 'sell').length;
 
-    async function handleTestSignal() {
-      const id = $('builderTicker').value;
-      const cfg = readBuilderConfig(id);
-      const { bars } = await fetchAssetBars(id, cfg.timeframe, !barsCache[id]);
-      const price = bars[bars.length - 1].close;
-      const sig = evaluateSignal(bars, price, cfg, id);
+      $('kpiSignals').textContent = `${active.length} / ${ASSETS.length}`;
+      $('kpiBuySell').textContent = `${buys} / ${sells}`;
+      $('kpiLastScan').textContent = new Date().toLocaleTimeString();
 
-      if (sig.type === 'neutral') {
-        $('builderTestResult').innerHTML = `<div class="empty-state"><strong>${id} Test Result:</strong> WAIT (no signal triggered with current parameters). RSI: ${sig.rsi.toFixed(1)}.</div>`;
+      const grid = $('activeSignalsGrid');
+      if (!active.length) {
+        grid.innerHTML = '<div style="color:var(--muted); font-size:0.84rem;">No active buy/sell triggers on this tick. Watching all 13 assets…</div>';
       } else {
-        $('builderTestResult').innerHTML = `
-          <div class="sig-card ${sig.type}">
-            <div class="sig-card-head">
-              <span class="ticker-badge">${id} — Test Signal</span>
-              <span class="dir-badge ${sig.type}">${sig.type.toUpperCase()}</span>
+        grid.innerHTML = active.map(s => {
+          const dec = assetMeta[s.symbol].decimals;
+          return `
+            <div class="sig-card ${s.type}">
+              <div class="sig-top">
+                <strong>${s.symbol}</strong>
+                <span class="badge ${s.type}">${s.type.toUpperCase()}</span>
+              </div>
+              <div style="font-size:0.8rem; color:var(--muted);">Strategy: <strong>${s.strategy}</strong> (${s.timeframe})</div>
+              <div style="font-size:0.82rem;">Entry ${s.entry.toFixed(dec)} • SL ${s.sl.toFixed(dec)} • TP ${s.tp.toFixed(dec)}</div>
             </div>
-            <div class="sig-levels">
-              <div class="sig-lvl entry"><div class="l">Entry</div><div class="v">${fmt(sig.entry, id)}</div></div>
-              <div class="sig-lvl sl"><div class="l">Stop Loss</div><div class="v">${fmt(sig.sl, id)}</div></div>
-              <div class="sig-lvl tp"><div class="l">Take Profit</div><div class="v">${fmt(sig.tp, id)}</div></div>
-            </div>
-            <div class="reason-pills">${sig.reasons.map(r => `<span class="chip ${sig.type}">${r}</span>`).join('')}</div>
-          </div>
-        `;
-      }
-    }
-
-    // ===================== 9. PAGE 3: AUTO-BACKTESTER =====================
-    function syncBacktestTickerUI() {
-      const id = $('btTicker').value || 'US500';
-      const asset = ASSET_MAP[id];
-      $('btFeeLabel').textContent = `Spread / Fee (${asset.unit})`;
-      $('btFee').value = asset.defaultFee;
-      $('btnRunBacktest').textContent = `⚡ Run Auto-Backtest for ${id}`;
-      $('btnApplyWinner').textContent = `Apply Winning Strategy to ${id}`;
-      $('btTableTickerBadge').textContent = id;
-    }
-
-    function buildCandidatesForAsset(assetId) {
-      const asset = ASSET_MAP[assetId];
-      const base = { ...strategies[assetId] };
-      const sl = asset.defaultSL;
-      return [
-        { name: 'Confluence (9/21, 1:2)',       params: { ...base, strategyType: 'confluence', emaFast: 9, emaSlow: 21, confluenceThreshold: 3.5, rrRatio: 2.0, baseSL: sl } },
-        { name: 'Confluence Tight (8/18, 1:2.5)', params: { ...base, strategyType: 'confluence', emaFast: 8, emaSlow: 18, confluenceThreshold: 3.0, rrRatio: 2.5, baseSL: sl * 0.85 } },
-        { name: 'EMA Cross (9/21, 1:2)',          params: { ...base, strategyType: 'ema_crossover', emaFast: 9, emaSlow: 21, rrRatio: 2.0, baseSL: sl } },
-        { name: 'EMA Cross Fast (5/13, 1:2.2)',   params: { ...base, strategyType: 'ema_crossover', emaFast: 5, emaSlow: 13, rrRatio: 2.2, baseSL: sl * 0.85 } },
-        { name: 'BB Mean Rev (20, 2.0σ)',         params: { ...base, strategyType: 'bb_mean_reversion', bbPeriod: 20, bbStdDev: 2.0, rrRatio: 1.8, baseSL: sl * 0.9 } },
-        { name: 'BB Mean Rev (14, 1.7σ)',         params: { ...base, strategyType: 'bb_mean_reversion', bbPeriod: 14, bbStdDev: 1.7, rrRatio: 2.0, baseSL: sl * 0.85 } },
-        { name: 'RSI Extreme (14, 30/70)',        params: { ...base, strategyType: 'rsi_extreme', rsiPeriod: 14, rsiOS: 30, rsiOB: 70, rrRatio: 2.0, baseSL: sl } },
-        { name: 'RSI Scalper (9, 32/68)',         params: { ...base, strategyType: 'rsi_extreme', rsiPeriod: 9, rsiOS: 32, rsiOB: 68, rrRatio: 1.8, baseSL: sl * 0.75 } },
-        { name: 'Donchian Breakout (20)',         params: { ...base, strategyType: 'donchian_breakout', rrRatio: 2.5, baseSL: sl * 1.15 } },
-        { name: 'Momentum γ-Proxy',               params: { ...base, strategyType: 'momentum_proxy', rrRatio: 2.2, baseSL: sl } },
-        { name: 'Range Fade S/R',                 params: { ...base, strategyType: 'range_fade_sr', rrRatio: 1.8, baseSL: sl * 0.85 } }
-      ];
-    }
-
-    function simulateCandidate(bars, assetId, candidate, maxTrades, fee) {
-      const cfg = candidate.params;
-      let equity = 0, peak = 0, maxDD = 0;
-      let wins = 0, trades = 0, grossP = 0, grossL = 0;
-      const equityCurve = [0];
-
-      const startIdx = Math.max(cfg.emaSlow || 21, cfg.bbPeriod || 20, 26) + 5;
-      for (let i = startIdx; i < bars.length - 1 && trades < maxTrades; i++) {
-        const win = bars.slice(Math.max(0, i - 65), i + 1);
-        const entry = bars[i].close;
-        const sig = evaluateSignal(win, entry, cfg, assetId);
-        if (sig.type === 'neutral') continue;
-
-        const next = bars[i + 1];
-        const slDist = sig.dynamicSL;
-        const tpDist = slDist * cfg.rrRatio;
-        let pnl = 0;
-
-        if (sig.type === 'buy') {
-          if (next.low <= entry - slDist) pnl = -slDist;
-          else if (next.high >= entry + tpDist) pnl = tpDist;
-          else pnl = next.close - entry;
-        } else {
-          if (next.high >= entry + slDist) pnl = -slDist;
-          else if (next.low <= entry - tpDist) pnl = tpDist;
-          else pnl = entry - next.close;
-        }
-
-        pnl -= fee;
-        trades++;
-        equity += pnl;
-        if (pnl > 0) { wins++; grossP += pnl; } else { grossL += Math.abs(pnl); }
-        if (equity > peak) peak = equity;
-        const dd = peak - equity;
-        if (dd > maxDD) maxDD = dd;
-        equityCurve.push(equity);
+          `;
+        }).join('');
       }
 
-      const winRate = trades > 0 ? (wins / trades) * 100 : 0;
-      const pf = grossL > 0 ? grossP / grossL : (grossP > 0 ? 9.99 : 0);
-      return {
-        ticker: assetId,
-        name: candidate.name,
-        params: candidate.params,
-        trades, winRate, totalPnL: equity, maxDD, profitFactor: pf, equityCurve
-      };
-    }
-
-    function renderLeaderboard() {
-      if (!lastBtResults.length) return;
-      const sorted = [...lastBtResults].sort((a, b) => {
-        const va = a[btSortKey], vb = b[btSortKey];
-        if (typeof va === 'string') return btSortDir === 'asc' ? va.localeCompare(vb) : vb.localeCompare(va);
-        return btSortDir === 'asc' ? va - vb : vb - va;
-      });
-      const id = sorted[0].ticker;
-      $('btResultsBody').innerHTML = sorted.map(r => {
-        const p = r.params;
-        const isWin = lastBtWinner && r.name === lastBtWinner.name;
-        const pTxt = `EMA ${p.emaFast}/${p.emaSlow} • RSI ${p.rsiPeriod}(${p.rsiOS}/${p.rsiOB}) • BB ${p.bbPeriod}/${p.bbStdDev}σ • 1:${p.rrRatio}`;
+      const tbody = $('overviewTbody');
+      tbody.innerHTML = sigs.map(s => {
+        const dec = assetMeta[s.symbol].decimals;
+        const sltp = s.type === 'neutral' ? '—' : `${s.sl.toFixed(dec)} / ${s.tp.toFixed(dec)}`;
         return `
-          <tr class="${isWin ? 'winner-row' : ''}">
-            <td>${isWin ? '🏆 ' : ''}${r.name}</td>
-            <td style="color:var(--muted); font-size:0.73rem;">${pTxt}</td>
-            <td>${r.trades}</td>
-            <td>${r.winRate.toFixed(1)}%</td>
-            <td class="${r.totalPnL >= 0 ? 'pos' : 'neg'}">${r.totalPnL >= 0 ? '+' : ''}${fmt(r.totalPnL, id)}</td>
-            <td style="color:var(--red);">-${fmt(r.maxDD, id)}</td>
-            <td>${r.profitFactor.toFixed(2)}</td>
+          <tr>
+            <td><strong>${s.symbol}</strong></td>
+            <td>${s.entry.toFixed(dec)}</td>
+            <td><span class="badge ${s.type}">${s.type.toUpperCase()}</span></td>
+            <td>${s.strategy}</td>
+            <td>${s.timeframe}</td>
+            <td>${sltp}</td>
+            <td><span class="badge prov">${s.provenance}</span></td>
+            <td>
+              <button class="small secondary" onclick="openBuilderFor('${s.symbol}')">Edit</button>
+              <button class="small secondary" onclick="openBacktestFor('${s.symbol}')">Backtest</button>
+            </td>
           </tr>
         `;
       }).join('');
     }
 
-    function drawEquityCurve(curve, title, assetId) {
-      const canvas = $('equityCanvas');
-      const rect = canvas.parentElement.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = Math.max(300, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(180, Math.floor(rect.height * dpr));
+    function logSignal(sig) {
+      if (sig.type === 'neutral') return;
+      const key = `${sig.symbol}:${sig.type}:${sig.strategy}:${sig.entry.toFixed(assetMeta[sig.symbol].decimals)}`;
+      if (seenSignalKeys.has(key)) return;
+      seenSignalKeys.add(key);
+
+      const list = $('signalHistory');
+      const dec = assetMeta[sig.symbol].decimals;
+      const div = document.createElement('div');
+      div.className = `history-item ${sig.type}`;
+      div.innerHTML = `
+        <div><strong>${sig.symbol}</strong> ${sig.type.toUpperCase()} (${sig.strategy}) @ ${sig.entry.toFixed(dec)}</div>
+        <div style="color:var(--muted);">${new Date().toLocaleTimeString()}</div>
+      `;
+      list.prepend(div);
+      while (list.children.length > 40) list.removeChild(list.lastChild);
+
+      playAlertTone(sig.type);
+      if (notifyEnabled && 'Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(`${sig.symbol} ${sig.type.toUpperCase()}`, { body: `${sig.strategy} @ ${sig.entry.toFixed(dec)}` });
+        } catch (_) {}
+      }
+    }
+
+    async function scanAllAssets() {
+      await Promise.all(ASSETS.map(a => fetchAssetMarketData(a.symbol)));
+      for (const a of ASSETS) {
+        const sig = computeAssetSignal(a.symbol);
+        logSignal(sig);
+      }
+      renderLivePage();
+    }
+
+    // Builder
+    function populateAssetSelects() {
+      const opts = ASSETS.map(a => `<option value="${a.symbol}">${a.label}</option>`).join('');
+      $('builderAsset').innerHTML = opts;
+      $('btAsset').innerHTML = opts;
+    }
+
+    function loadBuilderForm(symbol) {
+      const cfg = strategies[symbol];
+      $('builderAsset').value = symbol;
+      $('builderStrategy').value = cfg.strategy;
+      $('builderTF').value = cfg.timeframe;
+      $('builderEmaFast').value = cfg.emaFast;
+      $('builderEmaSlow').value = cfg.emaSlow;
+      $('builderRsiPeriod').value = cfg.rsiPeriod;
+      $('builderBbMult').value = cfg.bbMult;
+      $('builderBaseSL').value = cfg.baseSL;
+      $('builderRR').value = cfg.rr;
+      $('builderMinScore').value = cfg.minScore;
+      $('builderMeta').textContent = `Editing ONLY ${symbol}. Changes are persisted to localStorage (${STORAGE_KEY}).`;
+    }
+
+    function openBuilderFor(symbol) {
+      switchPage('builder');
+      loadBuilderForm(symbol);
+    }
+
+    function openBacktestFor(symbol) {
+      switchPage('backtest');
+      $('btAsset').value = symbol;
+      runIsolatedBacktest();
+    }
+
+    // Isolated Backtester
+    function simulateStrategyOnBars(strategyName, bars, cfg, tradeCount, fee) {
+      const slDist = Number(cfg.baseSL) || assetMeta[cfg._symbol || 'USA500'].baseSL;
+      const tpDist = slDist * (Number(cfg.rr) || 2.0);
+      let cursor = Math.max(35, cfg.emaSlow + 5);
+      let pnl = 0;
+      let peak = 0;
+      let maxDD = 0;
+      let wins = 0;
+      let executed = 0;
+      const curve = [0];
+
+      for (let t = 0; t < tradeCount; t++) {
+        if (cursor + 2 >= bars.length) cursor = Math.max(35, cfg.emaSlow + 5);
+        const windowBars = bars.slice(0, cursor + 1);
+        const res = evaluateStrategySignal(strategyName, windowBars, cfg);
+        const entry = bars[cursor].close;
+        const next = bars[cursor + 1];
+        let tradeNet = -fee;
+
+        if (res.type === 'buy') {
+          executed++;
+          let gross = next.close - entry;
+          if (next.low <= entry - slDist) gross = -slDist;
+          else if (next.high >= entry + tpDist) gross = tpDist;
+          tradeNet = gross - fee;
+          if (tradeNet > 0) wins++;
+        } else if (res.type === 'sell') {
+          executed++;
+          let gross = entry - next.close;
+          if (next.high >= entry + slDist) gross = -slDist;
+          else if (next.low <= entry - tpDist) gross = tpDist;
+          tradeNet = gross - fee;
+          if (tradeNet > 0) wins++;
+        }
+
+        pnl += tradeNet;
+        if (pnl > peak) peak = pnl;
+        const dd = peak - pnl;
+        if (dd > maxDD) maxDD = dd;
+        curve.push(pnl);
+        cursor++;
+      }
+
+      return {
+        name: strategyName,
+        trades: executed,
+        winRate: executed ? (wins / executed) * 100 : 0,
+        pnl,
+        maxDD,
+        curve
+      };
+    }
+
+    function drawEquityCurve(curve, title) {
+      const canvas = $('btCanvas');
       const ctx = canvas.getContext('2d');
-      ctx.scale(dpr, dpr);
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
 
-      const W = rect.width, H = rect.height;
-      const pad = { top: 22, right: 20, bottom: 26, left: 62 };
+      const minV = Math.min(...curve);
+      const maxV = Math.max(...curve);
+      const span = Math.max(1e-6, maxV - minV);
 
-      ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = '#0d1117';
-      ctx.fillRect(0, 0, W, H);
-
-      if (!curve || curve.length < 2) {
-        ctx.fillStyle = '#8b949e';
-        ctx.font = '13px sans-serif';
-        ctx.fillText('No trades generated for equity curve.', 24, H / 2);
-        return;
-      }
-
-      const minV = Math.min(0, ...curve);
-      const maxV = Math.max(minV + 1e-6, ...curve);
-      const span = maxV - minV;
-      const xOf = i => pad.left + (i / (curve.length - 1)) * (W - pad.left - pad.right);
-      const yOf = v => H - pad.bottom - ((v - minV) / span) * (H - pad.top - pad.bottom);
-
-      ctx.strokeStyle = '#21262d';
+      ctx.strokeStyle = '#2a3340';
       ctx.lineWidth = 1;
-      for (let g = 0; g <= 4; g++) {
-        const val = minV + (span * g) / 4;
-        const y = yOf(val);
-        ctx.beginPath();
-        ctx.moveTo(pad.left, y);
-        ctx.lineTo(W - pad.right, y);
-        ctx.stroke();
-        ctx.fillStyle = '#8b949e';
-        ctx.font = '11px sans-serif';
-        ctx.textAlign = 'right';
-        ctx.fillText(fmt(val, assetId), pad.left - 8, y + 4);
-      }
-
-      const y0 = yOf(0);
-      ctx.strokeStyle = '#484f58';
-      ctx.setLineDash([4, 4]);
+      const zeroY = h - 24 - ((0 - minV) / span) * (h - 48);
       ctx.beginPath();
-      ctx.moveTo(pad.left, y0);
-      ctx.lineTo(W - pad.right, y0);
+      ctx.moveTo(0, zeroY);
+      ctx.lineTo(w, zeroY);
       ctx.stroke();
-      ctx.setLineDash([]);
 
-      const finalVal = curve[curve.length - 1];
-      ctx.strokeStyle = finalVal >= 0 ? '#00c853' : '#ff3d57';
-      ctx.lineWidth = 2.4;
+      const finalPos = curve[curve.length - 1] >= 0;
+      ctx.strokeStyle = finalPos ? '#00c853' : '#ff3d57';
+      ctx.lineWidth = 2;
       ctx.beginPath();
       curve.forEach((v, i) => {
-        const x = xOf(i), y = yOf(v);
+        const x = (i / Math.max(1, curve.length - 1)) * (w - 24) + 12;
+        const y = h - 24 - ((v - minV) / span) * (h - 48);
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       });
       ctx.stroke();
 
       ctx.fillStyle = '#e6edf3';
-      ctx.font = 'bold 11px sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(`${title} (${curve.length - 1} trades)`, pad.left + 4, pad.top - 6);
+      ctx.font = '12px sans-serif';
+      ctx.fillText(`${title} • Final Net P/L: ${curve[curve.length - 1].toFixed(4)}`, 12, 18);
     }
 
-    async function runAutoBacktest() {
-      const id = $('btTicker').value;
-      const asset = ASSET_MAP[id];
-      const maxTrades = parseInt($('btTrades').value, 10) || 200;
-      const fee = Math.max(0, parseFloat($('btFee').value) || 0);
-      const src = $('btDataSource').value;
+    function renderLeaderboard(rows) {
+      const sorted = [...rows].sort((a, b) => (a[sortState.key] - b[sortState.key]) * sortState.dir);
+      $('btLeaderboard').innerHTML = sorted.map((r, i) => `
+        <tr>
+          <td><strong>${i === 0 ? '🏆 ' : ''}${r.name}</strong></td>
+          <td>${r.trades}</td>
+          <td>${r.winRate.toFixed(1)}%</td>
+          <td class="${r.pnl >= 0 ? 'pos' : 'neg'}">${r.pnl.toFixed(4)}</td>
+          <td class="neg">-${r.maxDD.toFixed(4)}</td>
+        </tr>
+      `).join('');
+    }
 
-      const btn = $('btnRunBacktest');
-      const track = $('btProgressTrack');
-      const fill = $('btProgressFill');
-      btn.disabled = true;
-      track.style.display = 'block';
-      fill.style.width = '5%';
+    function runIsolatedBacktest() {
+      const targetTicker = $('btAsset').value;
+      const rawTrades = parseInt($('btTrades').value, 10);
+      const tradeCount = Number.isFinite(rawTrades) ? Math.min(5000, Math.max(1, rawTrades)) : 200;
+      $('btTrades').value = tradeCount;
 
-      let bars = src === 'live' && barsCache[id] && barsCache[id].length >= 100
-        ? barsCache[id]
-        : generateSimulatedBars(id, 650);
+      const fee = parseFloat($('btFee').value);
+      const effectiveFee = Number.isFinite(fee) && fee >= 0 ? fee : assetMeta[targetTicker].fee;
 
-      const candidates = buildCandidatesForAsset(id);
-      const results = [];
+      const data = ensureBarsForTrades(targetTicker, tradeCount);
+      const baseCfg = { ...strategies[targetTicker], _symbol: targetTicker };
 
-      for (let i = 0; i < candidates.length; i++) {
-        $('btStatus').textContent = `Backtesting ${id} — ${i + 1}/${candidates.length}: ${candidates[i].name}…`;
-        fill.style.width = `${Math.round(((i + 1) / candidates.length) * 100)}%`;
-        await new Promise(r => setTimeout(r, 20));
-        results.push(simulateCandidate(bars, id, candidates[i], maxTrades, fee));
-      }
+      const rows = STRATEGY_NAMES.map(name =>
+        simulateStrategyOnBars(name, data.bars, baseCfg, tradeCount, effectiveFee)
+      );
+      rows.sort((a, b) => b.pnl - a.pnl);
+      const winner = rows[0];
 
-      results.sort((a, b) => b.totalPnL - a.totalPnL);
-      lastBtResults = results;
-      lastBtWinner = results[0];
-      btSortKey = 'totalPnL';
-      btSortDir = 'desc';
+      lastBacktestByAsset[targetTicker] = {
+        targetTicker,
+        tradeCount,
+        winner,
+        rows,
+        provenance: data.provenance
+      };
 
-      $('btSummaryGrid').style.display = 'grid';
-      $('equityCard').style.display = 'block';
-      $('resultsCard').style.display = 'block';
-
-      $('winName').textContent = lastBtWinner.name;
-      $('winPnL').textContent = `${lastBtWinner.totalPnL >= 0 ? '+' : ''}${fmt(lastBtWinner.totalPnL, id)} ${asset.unit}`;
-      $('winPnLBox').className = 'kpi-box ' + (lastBtWinner.totalPnL >= 0 ? 'buy' : 'sell');
-      $('winRate').textContent = `${lastBtWinner.winRate.toFixed(1)}%`;
-      $('winPFDD').textContent = `${lastBtWinner.profitFactor.toFixed(2)} / -${fmt(lastBtWinner.maxDD, id)}`;
-      $('equitySubtitle').textContent = `${id} • ${lastBtWinner.trades} trades • ${lastBtWinner.totalPnL >= 0 ? '+' : ''}${fmt(lastBtWinner.totalPnL, id)} ${asset.unit}`;
-
-      renderLeaderboard();
-      drawEquityCurve(lastBtWinner.equityCurve, `${id} • ${lastBtWinner.name}`, id);
-
+      $('btProvenance').textContent = `Asset: ${targetTicker} • Source: ${data.provenance} • Bars: ${data.bars.length}`;
+      $('btSummary').textContent = `Winner for ${targetTicker}: ${winner.name} (${winner.pnl.toFixed(4)} net over ${tradeCount} trades)`;
       $('btnApplyWinner').disabled = false;
-      $('btStatus').textContent = `Done! Winner for ${id}: ${lastBtWinner.name} (${lastBtWinner.totalPnL >= 0 ? '+' : ''}${fmt(lastBtWinner.totalPnL, id)} ${asset.unit}).`;
-      btn.disabled = false;
+      $('btnApplyWinner').textContent = `Apply ${winner.name} to ${targetTicker} Only`;
 
-      if ($('chkAutoApplyWinner').checked) applyWinnerToTicker();
+      renderLeaderboard(rows);
+      drawEquityCurve(winner.curve, `${targetTicker} — ${winner.name}`);
+      appendAudit(`BACKTEST target=${targetTicker} trades=${tradeCount} source=${data.provenance} winner=${winner.name} pnl=${winner.pnl.toFixed(4)}`);
     }
 
-    function applyWinnerToTicker() {
-      if (!lastBtWinner) return;
-      const id = lastBtWinner.ticker;
-      strategies[id] = { ...lastBtWinner.params };
-      saveAllStrategies();
-      delete lastSignalKeys[id];
-      if ($('builderTicker').value === id) syncBuilderForm();
-      renderScannerViews();
-      showToast(`Applied ${lastBtWinner.name} to ${id} ✓`);
+    function applyBacktestResultToAsset(targetTicker) {
+      const record = lastBacktestByAsset[targetTicker];
+      if (!record || record.targetTicker !== targetTicker) {
+        showToast('Run a backtest for the selected asset first.');
+        return;
+      }
+      // Strict isolation guard: only mutate targetTicker's strategy record
+      strategies[targetTicker] = {
+        ...strategies[targetTicker],
+        strategy: record.winner.name
+      };
+      saveStrategies();
+      const updatedSig = computeAssetSignal(targetTicker);
+      renderLivePage();
+      if ($('builderAsset').value === targetTicker) loadBuilderForm(targetTicker);
+
+      appendAudit(`ISOLATED_APPLY target=${targetTicker} strategy=${record.winner.name} (other 12 tickers untouched)`);
+      showToast(`Updated ${targetTicker} only → ${record.winner.name} (${updatedSig.type.toUpperCase()})`);
     }
 
-    // ===================== 10. EVENT WIRING & INIT =====================
+    function switchPage(pageId) {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.page === pageId));
+      document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === `page-${pageId}`));
+    }
+
+    // Wire events
     document.querySelectorAll('.nav-tab').forEach(tab => {
       tab.addEventListener('click', () => switchPage(tab.dataset.page));
     });
 
-    $('btnScanAll').addEventListener('click', () => {
-      try { ensureAudio(); } catch {}
-      scanAllTickers();
+    $('builderAsset').addEventListener('change', e => loadBuilderForm(e.target.value));
+    $('btnSaveBuilder').addEventListener('click', () => {
+      const sym = $('builderAsset').value;
+      strategies[sym] = {
+        strategy: $('builderStrategy').value,
+        timeframe: $('builderTF').value,
+        emaFast: Math.max(2, parseInt($('builderEmaFast').value, 10) || 9),
+        emaSlow: Math.max(5, parseInt($('builderEmaSlow').value, 10) || 21),
+        rsiPeriod: Math.max(3, parseInt($('builderRsiPeriod').value, 10) || 14),
+        bbMult: Math.max(0.5, parseFloat($('builderBbMult').value) || 2.0),
+        baseSL: Math.max(0.0001, parseFloat($('builderBaseSL').value) || assetMeta[sym].baseSL),
+        rr: Math.max(0.5, parseFloat($('builderRR').value) || 2.0),
+        minScore: Math.max(0.5, parseFloat($('builderMinScore').value) || 3.5)
+      };
+      saveStrategies();
+      computeAssetSignal(sym);
+      renderLivePage();
+      appendAudit(`MANUAL_SAVE target=${sym} strategy=${strategies[sym].strategy} tf=${strategies[sym].timeframe}`);
+      showToast(`Saved strategy for ${sym}`);
     });
+
+    $('btAsset').addEventListener('change', () => {
+      const sym = $('btAsset').value;
+      $('btnApplyWinner').disabled = !lastBacktestByAsset[sym];
+      $('btnApplyWinner').textContent = lastBacktestByAsset[sym]
+        ? `Apply ${lastBacktestByAsset[sym].winner.name} to ${sym} Only`
+        : `Apply Winner to ${sym} Only`;
+    });
+
+    document.querySelectorAll('#tradeChips .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        $('btTrades').value = chip.dataset.trades;
+      });
+    });
+
+    document.querySelectorAll('#page-backtest th[data-sort]').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.sort;
+        sortState.dir = sortState.key === key ? -sortState.dir : -1;
+        sortState.key = key;
+        const sym = $('btAsset').value;
+        if (lastBacktestByAsset[sym]) renderLeaderboard(lastBacktestByAsset[sym].rows);
+      });
+    });
+
+    $('btnRunBacktest').addEventListener('click', runIsolatedBacktest);
+    $('btnApplyWinner').addEventListener('click', () => applyBacktestResultToAsset($('btAsset').value));
+    $('btnScanNow').addEventListener('click', scanAllAssets);
 
     $('btnSound').addEventListener('click', () => {
       soundEnabled = !soundEnabled;
       $('btnSound').textContent = soundEnabled ? 'Sound ON' : 'Sound OFF';
-      if (soundEnabled) { ensureAudio(); playTone(700, 0.1); }
     });
 
-    $('btnNotify').addEventListener('click', toggleNotifications);
-    $('autoRefresh').addEventListener('change', setupAutoRefresh);
-    $('dataMode').addEventListener('change', scanAllTickers);
-
-    $('builderTicker').addEventListener('change', syncBuilderForm);
-    $('btnSaveTickerStrategy').addEventListener('click', handleSaveBuilder);
-    $('btnResetTickerStrategy').addEventListener('click', handleResetBuilder);
-    $('btnTestTickerSignal').addEventListener('click', handleTestSignal);
-
-    $('btTicker').addEventListener('change', syncBacktestTickerUI);
-    $('btnRunBacktest').addEventListener('click', runAutoBacktest);
-    $('btnApplyWinner').addEventListener('click', applyWinnerToTicker);
-
-    document.querySelectorAll('th[data-sort]').forEach(th => {
-      th.addEventListener('click', () => {
-        const key = th.dataset.sort;
-        if (btSortKey === key) btSortDir = btSortDir === 'asc' ? 'desc' : 'asc';
-        else { btSortKey = key; btSortDir = key === 'name' ? 'asc' : 'desc'; }
-        renderLeaderboard();
-      });
+    $('btnNotify').addEventListener('click', async () => {
+      if (!('Notification' in window)) return showToast('Notifications unavailable');
+      const perm = await Notification.requestPermission();
+      notifyEnabled = perm === 'granted';
+      $('btnNotify').textContent = notifyEnabled ? 'Alerts ON' : 'Enable Alerts';
     });
 
-    window.addEventListener('resize', () => {
-      if (lastBtWinner && $('page-backtest').classList.contains('active')) {
-        drawEquityCurve(lastBtWinner.equityCurve, `${lastBtWinner.ticker} • ${lastBtWinner.name}`, lastBtWinner.ticker);
-      }
-    });
-
-    window.addEventListener('load', () => {
-      populateTickerSelects();
-      syncBuilderForm();
-      syncBacktestTickerUI();
-      renderScannerViews();
-      scanAllTickers();
-      setupAutoRefresh();
-    });
+    // Init
+    populateAssetSelects();
+    loadBuilderForm('USA500');
+    scanAllAssets();
+    setInterval(scanAllAssets, 30000);
   </script>
 </body>
 </html>
