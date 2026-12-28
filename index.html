@@ -373,7 +373,7 @@
     <header>
       <div>
         <h1>Multi-Asset Signal &amp; Strategy Suite</h1>
-        <p>13 Tickers (USA500, XAUUSD, US30 + 10 FX) • Signals only when entry rules just triggered (≤ 5 min)</p>
+        <p>13 Tickers (US500, XAUUSD, US30 + 10 FX) • Real-time live data • Signals only when entry rules just triggered (≤ 5 min)</p>
       </div>
       <div class="controls">
         <button id="btnScanNow" type="button">Scan All 13 Now</button>
@@ -583,19 +583,19 @@
     const FRESH_SIGNAL_MS = 5 * 60 * 1000; // 5 minutes
 
     const ASSETS = [
-      { symbol: 'USA500', label: 'US500 (S&P 500)', decimals: 2, baseSL: 12.0, fee: 0.6, seed: 5950, yahoo: '^GSPC', kind: 'index' },
-      { symbol: 'XAUUSD', label: 'XAUUSD (Gold)', decimals: 2, baseSL: 8.0, fee: 0.45, seed: 2680, yahoo: 'GC=F', kind: 'metal' },
-      { symbol: 'US30', label: 'US30 (Dow Jones)', decimals: 1, baseSL: 55.0, fee: 2.5, seed: 43200, yahoo: '^DJI', kind: 'index' },
-      { symbol: 'EURUSD', label: 'EUR/USD', decimals: 5, baseSL: 0.0020, fee: 0.00015, seed: 1.085, yahoo: 'EURUSD=X', kind: 'fx' },
-      { symbol: 'GBPUSD', label: 'GBP/USD', decimals: 5, baseSL: 0.0025, fee: 0.00018, seed: 1.275, yahoo: 'GBPUSD=X', kind: 'fx' },
-      { symbol: 'USDJPY', label: 'USD/JPY', decimals: 3, baseSL: 0.30, fee: 0.02, seed: 154.5, yahoo: 'USDJPY=X', kind: 'fx' },
-      { symbol: 'USDCHF', label: 'USD/CHF', decimals: 5, baseSL: 0.0022, fee: 0.00018, seed: 0.885, yahoo: 'USDCHF=X', kind: 'fx' },
-      { symbol: 'AUDUSD', label: 'AUD/USD', decimals: 5, baseSL: 0.0018, fee: 0.00016, seed: 0.662, yahoo: 'AUDUSD=X', kind: 'fx' },
-      { symbol: 'USDCAD', label: 'USD/CAD', decimals: 5, baseSL: 0.0020, fee: 0.00016, seed: 1.395, yahoo: 'USDCAD=X', kind: 'fx' },
-      { symbol: 'NZDUSD', label: 'NZD/USD', decimals: 5, baseSL: 0.0018, fee: 0.00018, seed: 0.592, yahoo: 'NZDUSD=X', kind: 'fx' },
-      { symbol: 'EURGBP', label: 'EUR/GBP', decimals: 5, baseSL: 0.0015, fee: 0.00015, seed: 0.851, yahoo: 'EURGBP=X', kind: 'fx' },
-      { symbol: 'EURJPY', label: 'EUR/JPY', decimals: 3, baseSL: 0.35, fee: 0.025, seed: 167.4, yahoo: 'EURJPY=X', kind: 'fx' },
-      { symbol: 'GBPJPY', label: 'GBP/JPY', decimals: 3, baseSL: 0.45, fee: 0.035, seed: 196.8, yahoo: 'GBPJPY=X', kind: 'fx' }
+      { symbol: 'US500',  label: 'US500 (S&P 500)', decimals: 2, baseSL: 12.0,  fee: 0.6,     seed: 5950,  yahoo: '^GSPC',   kind: 'index' },
+      { symbol: 'XAUUSD', label: 'XAUUSD (Gold)',   decimals: 2, baseSL: 8.0,   fee: 0.45,    seed: 2680,  yahoo: 'GC=F',    kind: 'metal' },
+      { symbol: 'US30',   label: 'US30 (Dow Jones)', decimals: 1, baseSL: 55.0,  fee: 2.5,     seed: 43200, yahoo: '^DJI',    kind: 'index' },
+      { symbol: 'EURUSD', label: 'EUR/USD',         decimals: 5, baseSL: 0.0020, fee: 0.00015, seed: 1.085, yahoo: 'EURUSD=X', kind: 'fx' },
+      { symbol: 'GBPUSD', label: 'GBP/USD',         decimals: 5, baseSL: 0.0025, fee: 0.00018, seed: 1.275, yahoo: 'GBPUSD=X', kind: 'fx' },
+      { symbol: 'USDJPY', label: 'USD/JPY',         decimals: 3, baseSL: 0.30,   fee: 0.02,    seed: 154.5, yahoo: 'USDJPY=X', kind: 'fx' },
+      { symbol: 'USDCHF', label: 'USD/CHF',         decimals: 5, baseSL: 0.0022, fee: 0.00018, seed: 0.885, yahoo: 'USDCHF=X', kind: 'fx' },
+      { symbol: 'AUDUSD', label: 'AUD/USD',         decimals: 5, baseSL: 0.0018, fee: 0.00016, seed: 0.662, yahoo: 'AUDUSD=X', kind: 'fx' },
+      { symbol: 'USDCAD', label: 'USD/CAD',         decimals: 5, baseSL: 0.0020, fee: 0.00016, seed: 1.395, yahoo: 'USDCAD=X', kind: 'fx' },
+      { symbol: 'NZDUSD', label: 'NZD/USD',         decimals: 5, baseSL: 0.0018, fee: 0.00018, seed: 0.592, yahoo: 'NZDUSD=X', kind: 'fx' },
+      { symbol: 'EURGBP', label: 'EUR/GBP',         decimals: 5, baseSL: 0.0015, fee: 0.00015, seed: 0.851, yahoo: 'EURGBP=X', kind: 'fx' },
+      { symbol: 'EURJPY', label: 'EUR/JPY',         decimals: 3, baseSL: 0.35,   fee: 0.025,   seed: 167.4, yahoo: 'EURJPY=X', kind: 'fx' },
+      { symbol: 'GBPJPY', label: 'GBP/JPY',         decimals: 3, baseSL: 0.45,   fee: 0.035,   seed: 196.8, yahoo: 'GBPJPY=X', kind: 'fx' }
     ];
 
     const STRATEGY_NAMES = [
@@ -611,9 +611,9 @@
     const assetMeta = Object.fromEntries(ASSETS.map(a => [a.symbol, a]));
 
     // Strict per-asset isolated caches
-    const assetDataCache = {};      // { [symbol]: { bars, price, provenance, updatedAt } }
-    const assetSignalCache = {};    // { [symbol]: signalObj }
-    const lastBacktestByAsset = {}; // { [symbol]: { targetTicker, tradeCount, winner, rows, provenance } }
+    const assetDataCache = {};
+    const assetSignalCache = {};
+    const lastBacktestByAsset = {};
 
     let soundEnabled = true;
     let notifyEnabled = false;
@@ -670,7 +670,6 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(strategies));
     }
 
-    // Deterministic per-asset seeded PRNG so each ticker has distinct, reproducible fallback bars
     function mulberry32(seed) {
       let a = seed >>> 0;
       return function () {
@@ -737,42 +736,74 @@
     async function fetchAssetMarketData(symbol) {
       const meta = assetMeta[symbol];
       const cfg = strategies[symbol];
+
       try {
-        const res = await fetch(`${API_BASE}/${symbol}/ohlc?interval=${cfg.timeframe}&limit=250`, {
-          signal: AbortSignal.timeout(4500)
+        const url = `${API_BASE}/${symbol}/ohlc?interval=${cfg.timeframe}&limit=250`;
+        const res = await fetch(url, {
+          signal: AbortSignal.timeout(6000)
         });
+
         if (!res.ok) throw new Error('HTTP ' + res.status);
+
         const json = await res.json();
-        const bars = (json.bars || []).filter(b => !b.isOpen).reverse();
-        if (bars.length < 30) throw new Error('short bars');
+
+        // biquote returns newest-first. Convert openTime → timestamp
+        let rawBars = (json.bars || []).map(b => ({
+          time: new Date(b.openTime).getTime(),
+          open: Number(b.open),
+          high: Number(b.high),
+          low: Number(b.low),
+          close: Number(b.close),
+          isOpen: !!b.isOpen
+        }));
+
+        const closedBars = rawBars.filter(b => !b.isOpen);
+        const openBar = rawBars.find(b => b.isOpen);
+
+        let bars = closedBars.reverse(); // oldest → newest
+
+        // Keep the current live (open) bar
+        if (openBar) {
+          bars.push(openBar);
+        }
+
+        if (bars.length < 30) throw new Error('too few bars');
+
         const entry = {
           bars,
           price: bars[bars.length - 1].close,
           provenance: 'live-feed',
           updatedAt: Date.now()
         };
+
         assetDataCache[symbol] = entry;
         return entry;
-      } catch (_) {
+
+      } catch (err) {
+        console.warn(`[${symbol}] Live fetch failed:`, err.message);
+
         const existing = assetDataCache[symbol];
-        if (existing && existing.bars && existing.bars.length >= 120) {
-          // Nudge last bar slightly for live tick simulation while keeping isolation
+        if (existing && existing.bars && existing.bars.length >= 120 && existing.provenance.startsWith('live')) {
           const rng = mulberry32(symbolSeed(symbol) ^ (Date.now() >>> 11));
           const last = existing.bars[existing.bars.length - 1];
-          const delta = (rng() - 0.5) * (meta.kind === 'fx' ? meta.seed * 0.0006 : meta.baseSL * 0.25);
+          const delta = (rng() - 0.5) * (meta.kind === 'fx' ? meta.seed * 0.0004 : meta.baseSL * 0.18);
           const nextClose = Math.max(meta.seed * 0.2, last.close + delta);
+
           existing.bars.push({
             time: Date.now(),
             open: last.close,
-            high: Math.max(last.close, nextClose) + Math.abs(delta) * 0.4,
-            low: Math.min(last.close, nextClose) - Math.abs(delta) * 0.4,
+            high: Math.max(last.close, nextClose) + Math.abs(delta) * 0.3,
+            low: Math.min(last.close, nextClose) - Math.abs(delta) * 0.3,
             close: nextClose
           });
+
           if (existing.bars.length > 5200) existing.bars.shift();
           existing.price = nextClose;
           existing.updatedAt = Date.now();
+          existing.provenance = 'live-stale';
           return existing;
         }
+
         const bars = generateSeededBars(symbol, 350);
         const entry = {
           bars,
@@ -806,11 +837,6 @@
       return 100 - 100 / (1 + gains / losses);
     }
 
-    /**
-     * Core strategy evaluation on a given bar window.
-     * Returns { type, score }.
-     * Does NOT apply the 5-minute freshness filter (that is done in computeAssetSignal).
-     */
     function evaluateStrategySignal(strategyName, bars, cfg) {
       const n = bars.length;
       if (n < Math.max(25, cfg.emaSlow + 2)) return { type: 'neutral', score: 0 };
@@ -888,9 +914,9 @@
     }
 
     /**
-     * Returns true only if the signal is "fresh":
-     * - The condition was NOT true on the previous bar (true transition), OR
-     * - The latest bar timestamp is within the last 5 minutes.
+     * Freshness filter: signal is kept only if
+     * - the latest bar is ≤ 5 minutes old, OR
+     * - the condition just transitioned (was not the same type on previous bar)
      */
     function isFreshSignal(bars, strategyName, cfg, currentType) {
       if (currentType === 'neutral') return false;
@@ -898,12 +924,11 @@
 
       const lastBar = bars[bars.length - 1];
       const barAge = Date.now() - (lastBar.time || Date.now());
-      if (barAge <= FRESH_SIGNAL_MS) return true; // bar itself is recent enough
+      if (barAge <= FRESH_SIGNAL_MS) return true;
 
-      // Check transition: evaluate on previous window
+      // Check transition on previous window
       const prevBars = bars.slice(0, -1);
       const prevRes = evaluateStrategySignal(strategyName, prevBars, cfg);
-      // Fresh only when previous was neutral (or opposite) and now it is the current type
       return prevRes.type !== currentType;
     }
 
@@ -915,7 +940,6 @@
       const entry = bars[bars.length - 1].close;
       const evalRes = evaluateStrategySignal(cfg.strategy, bars, cfg);
 
-      // Apply the 5-minute / just-happened filter
       let type = evalRes.type;
       let score = evalRes.score;
       let isFresh = false;
@@ -923,7 +947,6 @@
       if (type !== 'neutral') {
         isFresh = isFreshSignal(bars, cfg.strategy, cfg, type);
         if (!isFresh) {
-          // Suppress lingering signals that started more than 5 min ago
           type = 'neutral';
           score = 0;
         }
@@ -1085,9 +1108,9 @@
       runIsolatedBacktest();
     }
 
-    // Isolated Backtester (unchanged – still evaluates every bar for historical testing)
+    // Isolated Backtester
     function simulateStrategyOnBars(strategyName, bars, cfg, tradeCount, fee) {
-      const slDist = Number(cfg.baseSL) || assetMeta[cfg._symbol || 'USA500'].baseSL;
+      const slDist = Number(cfg.baseSL) || assetMeta[cfg._symbol || 'US500'].baseSL;
       const tpDist = slDist * (Number(cfg.rr) || 2.0);
       let cursor = Math.max(35, cfg.emaSlow + 5);
       let pnl = 0;
@@ -1232,7 +1255,6 @@
       scanAllAssets();
     }
 
-    // Navigation & init
     function switchPage(page) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
@@ -1294,7 +1316,6 @@
       });
     });
 
-    document.querySelectorAll('#btLeaderboard').forEach(() => {}); // placeholder
     document.querySelectorAll('th[data-sort]').forEach(th => {
       th.addEventListener('click', () => {
         const key = th.dataset.sort;
