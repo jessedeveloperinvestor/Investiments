@@ -275,6 +275,7 @@
     .badge.sell { background: rgba(255, 61, 87, 0.16); color: var(--red); }
     .badge.neutral { color: var(--muted); }
     .badge.prov { background: rgba(34, 211, 238, 0.12); color: var(--cyan); font-weight: 600; }
+    .badge.fresh { background: rgba(240, 185, 11, 0.18); color: var(--gold); }
 
     table {
       width: 100%;
@@ -372,7 +373,7 @@
     <header>
       <div>
         <h1>Multi-Asset Signal &amp; Strategy Suite</h1>
-        <p>13 Tickers (USA500, XAUUSD, US30 + 10 FX) • Per-asset isolated backtests &amp; saved strategies</p>
+        <p>13 Tickers (USA500, XAUUSD, US30 + 10 FX) • Signals only when entry rules just triggered (≤ 5 min)</p>
       </div>
       <div class="controls">
         <button id="btnScanNow" type="button">Scan All 13 Now</button>
@@ -383,6 +384,7 @@
 
     <div class="disclaimer">
       Educational/research tool only — not financial advice. Market feeds include fallback synthetic/OHLC bars when offline or rate-limited; backtest results reflect historical/simulated bars and do not guarantee live performance.
+      <br><strong>Live signals appear only when the entry condition just became true (or the triggering bar is ≤ 5 minutes old).</strong>
     </div>
 
     <div class="nav-tabs">
@@ -401,7 +403,7 @@
       </div>
 
       <div class="card">
-        <h2>Triggered Live Signals (Each Asset Using Its Own Saved Strategy)</h2>
+        <h2>Triggered Live Signals (Fresh only — entry rules just happened ≤ 5 min ago)</h2>
         <div class="signals-grid" id="activeSignalsGrid"></div>
       </div>
 
@@ -468,31 +470,31 @@
           </div>
           <div class="form-group">
             <label>Slow EMA</label>
-            <input type="number" id="builderEmaSlow" min="5" max="250" value="21" />
+            <input type="number" id="builderEmaSlow" min="2" max="200" value="21" />
           </div>
           <div class="form-group">
             <label>RSI Period</label>
-            <input type="number" id="builderRsiPeriod" min="3" max="50" value="14" />
+            <input type="number" id="builderRsiPeriod" min="2" max="50" value="14" />
           </div>
           <div class="form-group">
-            <label>BB StdDev</label>
-            <input type="number" id="builderBbMult" min="0.5" max="5" step="0.1" value="2.0" />
+            <label>BB Mult</label>
+            <input type="number" id="builderBbMult" min="0.5" max="4" step="0.1" value="2.0" />
           </div>
           <div class="form-group">
             <label>Base SL</label>
-            <input type="number" id="builderBaseSL" min="0.0001" step="any" value="12" />
+            <input type="number" id="builderBaseSL" min="0" step="any" value="12" />
           </div>
           <div class="form-group">
-            <label>R:R Ratio</label>
-            <input type="number" id="builderRR" min="0.5" max="10" step="0.25" value="2.0" />
+            <label>R:R</label>
+            <input type="number" id="builderRR" min="0.5" max="10" step="0.1" value="2.0" />
           </div>
           <div class="form-group">
             <label>Min Score</label>
-            <input type="number" id="builderMinScore" min="0.5" max="10" step="0.5" value="3.5" />
+            <input type="number" id="builderMinScore" min="1" max="10" step="0.1" value="3.5" />
           </div>
           <div class="form-group">
             <label>&nbsp;</label>
-            <button id="btnSaveBuilder" class="success" type="button">Save Asset Strategy</button>
+            <button id="btnSaveStrategy" type="button">Save for This Asset</button>
           </div>
         </div>
         <div class="meta" id="builderMeta" style="margin-top:10px; color:var(--muted); font-size:0.8rem;"></div>
@@ -578,6 +580,7 @@
   <script>
     const STORAGE_KEY = 'multiAssetStrategies_v2';
     const API_BASE = 'https://biquote.io/api';
+    const FRESH_SIGNAL_MS = 5 * 60 * 1000; // 5 minutes
 
     const ASSETS = [
       { symbol: 'USA500', label: 'US500 (S&P 500)', decimals: 2, baseSL: 12.0, fee: 0.6, seed: 5950, yahoo: '^GSPC', kind: 'index' },
@@ -803,6 +806,11 @@
       return 100 - 100 / (1 + gains / losses);
     }
 
+    /**
+     * Core strategy evaluation on a given bar window.
+     * Returns { type, score }.
+     * Does NOT apply the 5-minute freshness filter (that is done in computeAssetSignal).
+     */
     function evaluateStrategySignal(strategyName, bars, cfg) {
       const n = bars.length;
       if (n < Math.max(25, cfg.emaSlow + 2)) return { type: 'neutral', score: 0 };
@@ -879,6 +887,26 @@
       }
     }
 
+    /**
+     * Returns true only if the signal is "fresh":
+     * - The condition was NOT true on the previous bar (true transition), OR
+     * - The latest bar timestamp is within the last 5 minutes.
+     */
+    function isFreshSignal(bars, strategyName, cfg, currentType) {
+      if (currentType === 'neutral') return false;
+      if (bars.length < 3) return false;
+
+      const lastBar = bars[bars.length - 1];
+      const barAge = Date.now() - (lastBar.time || Date.now());
+      if (barAge <= FRESH_SIGNAL_MS) return true; // bar itself is recent enough
+
+      // Check transition: evaluate on previous window
+      const prevBars = bars.slice(0, -1);
+      const prevRes = evaluateStrategySignal(strategyName, prevBars, cfg);
+      // Fresh only when previous was neutral (or opposite) and now it is the current type
+      return prevRes.type !== currentType;
+    }
+
     function computeAssetSignal(symbol) {
       const cfg = strategies[symbol];
       const meta = assetMeta[symbol];
@@ -886,21 +914,37 @@
       const bars = data.bars;
       const entry = bars[bars.length - 1].close;
       const evalRes = evaluateStrategySignal(cfg.strategy, bars, cfg);
+
+      // Apply the 5-minute / just-happened filter
+      let type = evalRes.type;
+      let score = evalRes.score;
+      let isFresh = false;
+
+      if (type !== 'neutral') {
+        isFresh = isFreshSignal(bars, cfg.strategy, cfg, type);
+        if (!isFresh) {
+          // Suppress lingering signals that started more than 5 min ago
+          type = 'neutral';
+          score = 0;
+        }
+      }
+
       const slDist = Number(cfg.baseSL) || meta.baseSL;
       const tpDist = slDist * (Number(cfg.rr) || 2.0);
-      const sl = evalRes.type === 'buy' ? entry - slDist : (evalRes.type === 'sell' ? entry + slDist : null);
-      const tp = evalRes.type === 'buy' ? entry + tpDist : (evalRes.type === 'sell' ? entry - tpDist : null);
+      const sl = type === 'buy' ? entry - slDist : (type === 'sell' ? entry + slDist : null);
+      const tp = type === 'buy' ? entry + tpDist : (type === 'sell' ? entry - tpDist : null);
 
       const sig = {
         symbol,
-        type: evalRes.type,
-        score: evalRes.score,
+        type,
+        score,
         entry,
         sl,
         tp,
         strategy: cfg.strategy,
         timeframe: cfg.timeframe,
-        provenance: data.provenance
+        provenance: data.provenance,
+        isFresh
       };
       assetSignalCache[symbol] = sig;
       return sig;
@@ -934,7 +978,7 @@
 
       const grid = $('activeSignalsGrid');
       if (!active.length) {
-        grid.innerHTML = '<div style="color:var(--muted); font-size:0.84rem;">No active buy/sell triggers on this tick. Watching all 13 assets…</div>';
+        grid.innerHTML = '<div style="color:var(--muted); font-size:0.84rem;">No fresh buy/sell triggers (≤ 5 min). Watching all 13 assets…</div>';
       } else {
         grid.innerHTML = active.map(s => {
           const dec = assetMeta[s.symbol].decimals;
@@ -946,6 +990,7 @@
               </div>
               <div style="font-size:0.8rem; color:var(--muted);">Strategy: <strong>${s.strategy}</strong> (${s.timeframe})</div>
               <div style="font-size:0.82rem;">Entry ${s.entry.toFixed(dec)} • SL ${s.sl.toFixed(dec)} • TP ${s.tp.toFixed(dec)}</div>
+              <div><span class="badge fresh">Fresh ≤ 5 min</span></div>
             </div>
           `;
         }).join('');
@@ -1040,7 +1085,7 @@
       runIsolatedBacktest();
     }
 
-    // Isolated Backtester
+    // Isolated Backtester (unchanged – still evaluates every bar for historical testing)
     function simulateStrategyOnBars(strategyName, bars, cfg, tradeCount, fee) {
       const slDist = Number(cfg.baseSL) || assetMeta[cfg._symbol || 'USA500'].baseSL;
       const tpDist = slDist * (Number(cfg.rr) || 2.0);
@@ -1144,19 +1189,18 @@
 
     function runIsolatedBacktest() {
       const targetTicker = $('btAsset').value;
-      const rawTrades = parseInt($('btTrades').value, 10);
-      const tradeCount = Number.isFinite(rawTrades) ? Math.min(5000, Math.max(1, rawTrades)) : 200;
-      $('btTrades').value = tradeCount;
-
-      const fee = parseFloat($('btFee').value);
-      const effectiveFee = Number.isFinite(fee) && fee >= 0 ? fee : assetMeta[targetTicker].fee;
-
+      const tradeCount = Math.max(1, Math.min(5000, Number($('btTrades').value) || 200));
+      const fee = Number($('btFee').value) || 0;
       const data = ensureBarsForTrades(targetTicker, tradeCount);
-      const baseCfg = { ...strategies[targetTicker], _symbol: targetTicker };
+      const bars = data.bars;
+      const cfg = { ...strategies[targetTicker], _symbol: targetTicker };
+
+      appendAudit(`Starting isolated backtest for ${targetTicker} only (${tradeCount} trades, fee=${fee})`);
 
       const rows = STRATEGY_NAMES.map(name =>
-        simulateStrategyOnBars(name, data.bars, baseCfg, tradeCount, effectiveFee)
+        simulateStrategyOnBars(name, bars, cfg, tradeCount, fee)
       );
+
       rows.sort((a, b) => b.pnl - a.pnl);
       const winner = rows[0];
 
@@ -1168,94 +1212,42 @@
         provenance: data.provenance
       };
 
-      $('btProvenance').textContent = `Asset: ${targetTicker} • Source: ${data.provenance} • Bars: ${data.bars.length}`;
-      $('btSummary').textContent = `Winner for ${targetTicker}: ${winner.name} (${winner.pnl.toFixed(4)} net over ${tradeCount} trades)`;
-      $('btnApplyWinner').disabled = false;
-      $('btnApplyWinner').textContent = `Apply ${winner.name} to ${targetTicker} Only`;
-
+      $('btProvenance').textContent = `Backtest on ${targetTicker} • ${data.provenance}`;
+      $('btSummary').textContent = `Winner: ${winner.name} • Net ${winner.pnl.toFixed(4)} • Win ${winner.winRate.toFixed(1)}%`;
       renderLeaderboard(rows);
-      drawEquityCurve(winner.curve, `${targetTicker} — ${winner.name}`);
-      appendAudit(`BACKTEST target=${targetTicker} trades=${tradeCount} source=${data.provenance} winner=${winner.name} pnl=${winner.pnl.toFixed(4)}`);
+      drawEquityCurve(winner.curve, winner.name);
+      $('btnApplyWinner').disabled = false;
+
+      appendAudit(`Finished ${targetTicker}: winner=${winner.name} pnl=${winner.pnl.toFixed(4)}`);
     }
 
-    function applyBacktestResultToAsset(targetTicker) {
-      const record = lastBacktestByAsset[targetTicker];
-      if (!record || record.targetTicker !== targetTicker) {
-        showToast('Run a backtest for the selected asset first.');
-        return;
-      }
-      // Strict isolation guard: only mutate targetTicker's strategy record
-      strategies[targetTicker] = {
-        ...strategies[targetTicker],
-        strategy: record.winner.name
-      };
+    function applyWinnerToAsset() {
+      const targetTicker = $('btAsset').value;
+      const bt = lastBacktestByAsset[targetTicker];
+      if (!bt || !bt.winner) return;
+      strategies[targetTicker].strategy = bt.winner.name;
       saveStrategies();
-      const updatedSig = computeAssetSignal(targetTicker);
-      renderLivePage();
-      if ($('builderAsset').value === targetTicker) loadBuilderForm(targetTicker);
-
-      appendAudit(`ISOLATED_APPLY target=${targetTicker} strategy=${record.winner.name} (other 12 tickers untouched)`);
-      showToast(`Updated ${targetTicker} only → ${record.winner.name} (${updatedSig.type.toUpperCase()})`);
+      showToast(`Applied ${bt.winner.name} to ${targetTicker} only`);
+      appendAudit(`Applied winner ${bt.winner.name} → ${targetTicker}`);
+      scanAllAssets();
     }
 
-    function switchPage(pageId) {
-      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.page === pageId));
-      document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === `page-${pageId}`));
+    // Navigation & init
+    function switchPage(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      $(`page-${page}`).classList.add('active');
+      document.querySelector(`.nav-tab[data-page="${page}"]`).classList.add('active');
     }
 
-    // Wire events
     document.querySelectorAll('.nav-tab').forEach(tab => {
       tab.addEventListener('click', () => switchPage(tab.dataset.page));
     });
 
-    $('builderAsset').addEventListener('change', e => loadBuilderForm(e.target.value));
-    $('btnSaveBuilder').addEventListener('click', () => {
-      const sym = $('builderAsset').value;
-      strategies[sym] = {
-        strategy: $('builderStrategy').value,
-        timeframe: $('builderTF').value,
-        emaFast: Math.max(2, parseInt($('builderEmaFast').value, 10) || 9),
-        emaSlow: Math.max(5, parseInt($('builderEmaSlow').value, 10) || 21),
-        rsiPeriod: Math.max(3, parseInt($('builderRsiPeriod').value, 10) || 14),
-        bbMult: Math.max(0.5, parseFloat($('builderBbMult').value) || 2.0),
-        baseSL: Math.max(0.0001, parseFloat($('builderBaseSL').value) || assetMeta[sym].baseSL),
-        rr: Math.max(0.5, parseFloat($('builderRR').value) || 2.0),
-        minScore: Math.max(0.5, parseFloat($('builderMinScore').value) || 3.5)
-      };
-      saveStrategies();
-      computeAssetSignal(sym);
-      renderLivePage();
-      appendAudit(`MANUAL_SAVE target=${sym} strategy=${strategies[sym].strategy} tf=${strategies[sym].timeframe}`);
-      showToast(`Saved strategy for ${sym}`);
+    $('btnScanNow').addEventListener('click', () => {
+      scanAllAssets();
+      showToast('Scanned all 13 assets');
     });
-
-    $('btAsset').addEventListener('change', () => {
-      const sym = $('btAsset').value;
-      $('btnApplyWinner').disabled = !lastBacktestByAsset[sym];
-      $('btnApplyWinner').textContent = lastBacktestByAsset[sym]
-        ? `Apply ${lastBacktestByAsset[sym].winner.name} to ${sym} Only`
-        : `Apply Winner to ${sym} Only`;
-    });
-
-    document.querySelectorAll('#tradeChips .chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        $('btTrades').value = chip.dataset.trades;
-      });
-    });
-
-    document.querySelectorAll('#page-backtest th[data-sort]').forEach(th => {
-      th.addEventListener('click', () => {
-        const key = th.dataset.sort;
-        sortState.dir = sortState.key === key ? -sortState.dir : -1;
-        sortState.key = key;
-        const sym = $('btAsset').value;
-        if (lastBacktestByAsset[sym]) renderLeaderboard(lastBacktestByAsset[sym].rows);
-      });
-    });
-
-    $('btnRunBacktest').addEventListener('click', runIsolatedBacktest);
-    $('btnApplyWinner').addEventListener('click', () => applyBacktestResultToAsset($('btAsset').value));
-    $('btnScanNow').addEventListener('click', scanAllAssets);
 
     $('btnSound').addEventListener('click', () => {
       soundEnabled = !soundEnabled;
@@ -1263,17 +1255,65 @@
     });
 
     $('btnNotify').addEventListener('click', async () => {
-      if (!('Notification' in window)) return showToast('Notifications unavailable');
+      if (!('Notification' in window)) {
+        showToast('Notifications not supported');
+        return;
+      }
       const perm = await Notification.requestPermission();
       notifyEnabled = perm === 'granted';
       $('btnNotify').textContent = notifyEnabled ? 'Alerts ON' : 'Enable Alerts';
+      showToast(notifyEnabled ? 'Desktop alerts enabled' : 'Alerts denied');
     });
 
-    // Init
+    $('btnSaveStrategy').addEventListener('click', () => {
+      const symbol = $('builderAsset').value;
+      strategies[symbol] = {
+        strategy: $('builderStrategy').value,
+        timeframe: $('builderTF').value,
+        emaFast: Number($('builderEmaFast').value) || 9,
+        emaSlow: Number($('builderEmaSlow').value) || 21,
+        rsiPeriod: Number($('builderRsiPeriod').value) || 14,
+        bbMult: Number($('builderBbMult').value) || 2.0,
+        baseSL: Number($('builderBaseSL').value) || assetMeta[symbol].baseSL,
+        rr: Number($('builderRR').value) || 2.0,
+        minScore: Number($('builderMinScore').value) || 3.5
+      };
+      saveStrategies();
+      showToast(`Saved strategy for ${symbol}`);
+      scanAllAssets();
+    });
+
+    $('builderAsset').addEventListener('change', () => loadBuilderForm($('builderAsset').value));
+
+    $('btnRunBacktest').addEventListener('click', runIsolatedBacktest);
+    $('btnApplyWinner').addEventListener('click', applyWinnerToAsset);
+
+    document.querySelectorAll('#tradeChips .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        $('btTrades').value = chip.dataset.trades;
+      });
+    });
+
+    document.querySelectorAll('#btLeaderboard').forEach(() => {}); // placeholder
+    document.querySelectorAll('th[data-sort]').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.sort;
+        if (sortState.key === key) sortState.dir *= -1;
+        else { sortState.key = key; sortState.dir = -1; }
+        const bt = lastBacktestByAsset[$('btAsset').value];
+        if (bt) renderLeaderboard(bt.rows);
+      });
+    });
+
+    // Auto-scan every 30 s
     populateAssetSelects();
-    loadBuilderForm('USA500');
+    loadBuilderForm(ASSETS[0].symbol);
     scanAllAssets();
     setInterval(scanAllAssets, 30000);
+
+    // expose for inline onclick
+    window.openBuilderFor = openBuilderFor;
+    window.openBacktestFor = openBacktestFor;
   </script>
 </body>
 </html>
